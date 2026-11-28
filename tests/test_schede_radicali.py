@@ -588,6 +588,93 @@ def test_ogni_formula_e_disegnata(nostro: dict[str, dict[str, object]]) -> None:
     assert not vuote, "celle di formula senza disegno (una formula non è stata disegnata):\n" + "\n".join(vuote)
 
 
+def test_il_segno_delle_formule_generali_e_l_uguale(
+    nostro: dict[str, dict[str, object]]
+) -> None:
+    """Le formule generali sono UGUAGLIANZE: «=» nelle Operazioni e nella Semplificazione.
+
+    Ordine dell'operatore (28/11/2026, 04:32, testuale): «le altre parti invece dove ci
+    sono le frecce in realtà va l'uguale, come è negli esempi: gli esempi sono corretti
+    con l'uguale, invece la prima colonna ha la freccia ma in realtà è uguale». La
+    colonna «Schema visivo» porta una formula GENERALE, non una trasformazione:
+    ``a·ⁿ√(∎) = ⁿ√(∎·aⁿ)``, e non ``a·ⁿ√(∎) → ⁿ√(∎·aⁿ)``.
+
+    La misura è il testo del PDF, non il sorgente: la cella si legge dal disegno (le
+    intestazioni danno le colonne, i filetti le righe) e si contano i caratteri «=».
+    Due cose che il conteggio deve sapere:
+
+    * il «≠» della Divisione, nel PDF, è un «=» con la barra sovrapposta: la barra si
+      conta a parte, altrimenti la condizione ▲ ≠ 0 passerebbe per un'uguaglianza;
+    * le righe del Campo di Esistenza non devono averne NESSUNO: lì la freccia resta,
+      e vuol dire «porta a» (ⁿ√(∎) → ∎ ≥ 0). È la prima parte che l'operatore ha
+      dichiarato giusta.
+    """
+    for formula in FORMULE:
+        nome = formula["voce"]
+        caratteri_schema = nostro[nome]["caratteri"][0]
+        if formula["sezione"] == 1:
+            assert caratteri_schema["="] == 0, (
+                f"«{nome}», Campo di Esistenza: {caratteri_schema['=']} uguaglianze nello "
+                "schema — lì il segno è la freccia «porta a», e quella parte non si tocca"
+            )
+            continue
+        attese = 1 + caratteri_schema["≠"]
+        assert caratteri_schema["="] == attese, (
+            f"«{nome}», schema visivo: {caratteri_schema['=']} «=» invece di {attese} — la "
+            "formula generale è un'UGUAGLIANZA, come nell'esempio accanto"
+        )
+
+    # E la freccia resta SOLO nel Campo di Esistenza, dove si vede ancora disegnata:
+    # è grigia, quindi la firma dei colori la nomina; nelle altre sezioni il grigio
+    # delle formule non c'è più.
+    for voce in ("Più radici pari",):
+        assert "grigio" in nostro[voce]["firma"][0], (
+            f"«{voce}»: nello schema non si vede più la freccia «porta a» — le forme sono "
+            + ", ".join(nostro[voce]["firma"][0])
+        )
+
+    testo = SORGENTE.read_text(encoding="utf-8")
+    prima, dopo = testo.split(r"\schedaSezione{2}", 1)
+    frecce_prima, frecce_dopo = prima.count("\\freccia"), dopo.count("\\freccia")
+    assert frecce_prima == 2 and frecce_dopo == 0, (
+        f"le frecce del sorgente sono {frecce_prima} nel Campo di Esistenza e "
+        f"{frecce_dopo} dopo: devono essere due, e tutte nella prima sezione"
+    )
+
+
+def test_il_segno_sa_fallire(tmp_path: Path) -> None:
+    """Rimessa la freccia in una riga delle Operazioni, la misura del segno la nomina.
+
+    Una prova che non può fallire non è una prova: si ricompila la scheda con il
+    «Prodotto» come era prima del 28/11 (ⁿ√(∎)·ⁿ√(▲) → ⁿ√(∎·▲)) e si verifica che il
+    conteggio delle uguaglianze scenda a zero e che la firma dei colori torni a
+    nominare il grigio della freccia. Se questo test passasse, quello qui sopra
+    sarebbe cieco.
+    """
+    sorgente = SORGENTE.read_text(encoding="utf-8")
+    nuovo = (
+        "\\radice[n]{\\formaTriangolo}\n"
+        "         \\;=\\;\\radice[n]{\\formaQuadrato\\cdot\\formaTriangolo}"
+    )
+    vecchio = nuovo.replace("\\;=\\;", "\\;\\freccia\\;")
+    assert nuovo in sorgente, (
+        "il sorgente è cambiato di forma: questa prova non sa più rimettere la freccia "
+        f"del «Prodotto» — non trovo {nuovo!r}"
+    )
+    pdf = costruisci(tmp_path / "freccia", sorgente.replace(nuovo, vecchio))
+    misure = _misura(pdf, tmp_path / "misura-freccia")
+    caratteri_schema = misure["Prodotto"]["caratteri"][0]
+    assert caratteri_schema["="] == 0, (
+        "rimessa la freccia, il «Prodotto» conta ancora "
+        f"{caratteri_schema['=']} uguaglianze nello schema: la misura del segno non se ne "
+        "accorge"
+    )
+    assert "grigio" in misure["Prodotto"]["firma"][0], (
+        "rimessa la freccia, la firma del «Prodotto» non la nomina: le forme sono "
+        + ", ".join(misure["Prodotto"]["firma"][0])
+    )
+
+
 def test_portar_dentro_manda_il_fattore_a_destra(nostro: dict[str, dict[str, object]]) -> None:
     """L'ORDINE, misurato sul disegno: il fattore che entra va DOPO ciò che era già dentro.
 
@@ -597,20 +684,24 @@ def test_portar_dentro_manda_il_fattore_a_destra(nostro: dict[str, dict[str, obj
     nemmeno l'inchiostro (le stesse forme). Lo dice la firma dei colori, che è la
     sequenza delle forme lette da sinistra a destra:
 
-        schema   ∎ · ⁿ√(▲)  →  ⁿ√(▲ · ∎ⁿ)      blu, rosso, [freccia], rosso, blu
+        schema   ∎ · ⁿ√(▲)  =  ⁿ√(▲ · ∎ⁿ)      blu, rosso, rosso, blu
         esempio  ● · ²√(▲)  =  ²√(▲ · ●²)      verde, rosso, verde
 
     Il quadrato (blu) è il fattore che entra, il triangolo (rosso) è ciò che era già
-    sotto radice, il cerchio (verde) è il fattore dell'esempio. Prima della correzione
-    la firma era quella di «Portar fuori» — blu, rosso, [freccia], BLU, ROSSO: la
-    stessa uguaglianza letta nell'altro verso. Se il fattore rientra a sinistra, questo
-    test è rosso e dice in che ordine sono le forme.
+    sotto radice, il cerchio (verde) è il fattore dell'esempio. Due note di forma:
+    dal 28/11 il segno fra i due lati è «=» e non più la freccia, quindi il grigio
+    non separa più le due metà (l'«=» è testo nero, non un colore della palette) e
+    i due rossi si fondono in una voce sola; e il COLORE non è un caso: prima della
+    correzione la firma era quella di «Portar fuori» — blu, rosso, BLU, ROSSO, la
+    stessa uguaglianza letta nell'altro verso (blu, rosso, blu, rosso). Se il fattore
+    rientra a sinistra, questo test è rosso e dice in che ordine sono le forme.
     """
     firma = nostro["Portar dentro"]["firma"]
-    assert firma[0] == ("blu", "rosso", "grigio", "rosso", "blu"), (
+    assert firma[0] == ("blu", "rosso", "blu"), (
         "«Portar dentro», schema: le forme sono " + ", ".join(firma[0]) + " — il fattore "
         "che entra (blu) deve stare a DESTRA di ciò che era già dentro (rosso): "
-        "atteso blu, rosso, [freccia], rosso, blu"
+        "atteso blu, rosso, blu (∎ⁿ·ⁿ√(▲) = ⁿ√(▲ · ∎ⁿ)); l'ordine sbagliato è "
+        "blu, rosso, blu, rosso"
     )
     assert firma[1] == ("verde", "rosso", "verde"), (
         "«Portar dentro», esempio: le forme sono " + ", ".join(firma[1]) + " — atteso "
@@ -702,9 +793,9 @@ def test_l_ordine_e_il_passo_in_piu_sanno_fallire(
         (
             # lo schema: dai due fattori con l'esponente su ognuno alla forma di prima
             "{$\\radice[n]{\\formaQuadrato\\cdot\\formaTriangolo}\n"
-            "         \\;\\freccia\\;\\radice[n\\cdot k]{(\\formaQuadrato)^{k}\\cdot(\\formaTriangolo)^{k}}$}",
+            "         \\;=\\;\\radice[n\\cdot k]{(\\formaQuadrato)^{k}\\cdot(\\formaTriangolo)^{k}}$}",
             "{$\\radice[n\\cdot k]{\\formaQuadrato^{k}}\n"
-            "         \\;\\freccia\\;\\radice[n]{\\formaQuadrato}$}",
+            "         \\;=\\;\\radice[n]{\\formaQuadrato}$}",
         ),
         (
             # l'esempio: dai due passi al passo solo, con l'indice già calcolato
@@ -735,9 +826,10 @@ def test_l_ordine_e_il_passo_in_piu_sanno_fallire(
     assert pagine(pdf) == 1
     misure = _misura(pdf, tmp_path / "misura-girata")
 
-    assert misure["Portar dentro"]["firma"][0] == ("blu", "rosso", "grigio", "blu", "rosso"), (
+    assert misure["Portar dentro"]["firma"][0] == ("blu", "rosso", "blu", "rosso"), (
         "girate le formule, la firma di «Portar dentro» dovrebbe essere quella di "
-        "«Portar fuori»: la misura dell'ordine non si è accorta del giro"
+        "«Portar fuori» (blu, rosso, blu, rosso): la misura dell'ordine non si è "
+        "accorta del giro"
     )
     caratteri_esempio = misure["Cambiare l'indice della radice"]["caratteri"][1]
     assert caratteri_esempio["="] == 1 and "8" not in caratteri_esempio, (
