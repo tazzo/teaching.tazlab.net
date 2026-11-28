@@ -41,12 +41,27 @@ jobs:
           # full history: the version of a sheet is the commit that last touched its PDF
           fetch-depth: 0
 
+      - name: Trust the workspace
+        # `actions/checkout` writes its `safe.directory` entry into a TEMPORARY HOME that it
+        # reverts before this step (`Temporarily overriding HOME=…` in its log, 2026-11-28
+        # run 46168607748). In a container job the files it wrote belong to another uid, so
+        # every later `git` call — this guard, `schede_versions.py`, the suite — dies with
+        # «fatal: detected dubious ownership». Registered once, here, in the real HOME.
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse --show-toplevel
+
       - name: The checkout is a repository, not a tarball
         # The guard for the failure above, at the step that would cause it: a tarball
         # checkout looks exactly like a good one until somebody asks git a question.
+        # Each ref his a different cause and says which one: a git that cannot read the
+        # repository at all is not a shallow clone, and naming it «shallow» cost a run.
         run: |
           test -e .git || {
             echo "ERROR: the checkout has no .git — git was missing when actions/checkout ran";
+            exit 1; }
+          git rev-parse --show-toplevel >/dev/null || {
+            echo "ERROR: git cannot read the checkout (ownership or a broken .git) — see the step above";
             exit 1; }
           test "$(git rev-parse --is-shallow-repository)" = false || {
             echo "ERROR: the checkout is shallow — the commit that last touched a PDF is not HEAD";
@@ -111,6 +126,15 @@ jobs:
           # PDF, and that commit is usually not HEAD. On a shallow clone the step below
           # would find nothing and the page would publish a sheet with no version.
           fetch-depth: 0
+
+      - name: Trust the workspace
+        # The same registration as in the test job: `actions/checkout` keeps its
+        # `safe.directory` in a temporary HOME, and `scripts/schede_versions.py` asks git
+        # which commit last touched each PDF. Cheap, and it removes a whole family of
+        # «dubious ownership» failures from the job that builds the image.
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse --show-toplevel
 
       - name: Name the version of every sheet
         # Writes schede/versions.json (date + commit + sha256 per PDF) into the build
