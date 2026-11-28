@@ -162,9 +162,12 @@ FORMULE = (
         "voce": "Cambiare l'indice della radice",
         "sezione": 3,
         "dal_suo": False,
-        "schema": ("n", "k"),
-        "esempio": ("=", "3", "6", "2"),
-        "perche": "proprietà invariantiva al contrario: indice ed esponente MOLTIPLICATI per k (3 → 6)",
+        "schema": ("n", "k", "·", "(", ")"),
+        "esempio": ("=", "2", "·", "3", "6", "8"),
+        "perche": (
+            "proprietà invariantiva al contrario: indice ed esponente MOLTIPLICATI per k"
+            " — ³√(∎³·▲⁴) = ²·³√((∎³)²·(▲⁴)²) = ⁶√(∎⁶·▲⁸), l'esponente su TUTTI i fattori"
+        ),
     },
     {
         "voce": "Portar fuori",
@@ -585,6 +588,93 @@ def test_ogni_formula_e_disegnata(nostro: dict[str, dict[str, object]]) -> None:
     assert not vuote, "celle di formula senza disegno (una formula non è stata disegnata):\n" + "\n".join(vuote)
 
 
+def test_il_segno_delle_formule_generali_e_l_uguale(
+    nostro: dict[str, dict[str, object]]
+) -> None:
+    """Le formule generali sono UGUAGLIANZE: «=» nelle Operazioni e nella Semplificazione.
+
+    Ordine dell'operatore (28/11/2026, 04:32, testuale): «le altre parti invece dove ci
+    sono le frecce in realtà va l'uguale, come è negli esempi: gli esempi sono corretti
+    con l'uguale, invece la prima colonna ha la freccia ma in realtà è uguale». La
+    colonna «Schema visivo» porta una formula GENERALE, non una trasformazione:
+    ``a·ⁿ√(∎) = ⁿ√(∎·aⁿ)``, e non ``a·ⁿ√(∎) → ⁿ√(∎·aⁿ)``.
+
+    La misura è il testo del PDF, non il sorgente: la cella si legge dal disegno (le
+    intestazioni danno le colonne, i filetti le righe) e si contano i caratteri «=».
+    Due cose che il conteggio deve sapere:
+
+    * il «≠» della Divisione, nel PDF, è un «=» con la barra sovrapposta: la barra si
+      conta a parte, altrimenti la condizione ▲ ≠ 0 passerebbe per un'uguaglianza;
+    * le righe del Campo di Esistenza non devono averne NESSUNO: lì la freccia resta,
+      e vuol dire «porta a» (ⁿ√(∎) → ∎ ≥ 0). È la prima parte che l'operatore ha
+      dichiarato giusta.
+    """
+    for formula in FORMULE:
+        nome = formula["voce"]
+        caratteri_schema = nostro[nome]["caratteri"][0]
+        if formula["sezione"] == 1:
+            assert caratteri_schema["="] == 0, (
+                f"«{nome}», Campo di Esistenza: {caratteri_schema['=']} uguaglianze nello "
+                "schema — lì il segno è la freccia «porta a», e quella parte non si tocca"
+            )
+            continue
+        attese = 1 + caratteri_schema["≠"]
+        assert caratteri_schema["="] == attese, (
+            f"«{nome}», schema visivo: {caratteri_schema['=']} «=» invece di {attese} — la "
+            "formula generale è un'UGUAGLIANZA, come nell'esempio accanto"
+        )
+
+    # E la freccia resta SOLO nel Campo di Esistenza, dove si vede ancora disegnata:
+    # è grigia, quindi la firma dei colori la nomina; nelle altre sezioni il grigio
+    # delle formule non c'è più.
+    for voce in ("Più radici pari",):
+        assert "grigio" in nostro[voce]["firma"][0], (
+            f"«{voce}»: nello schema non si vede più la freccia «porta a» — le forme sono "
+            + ", ".join(nostro[voce]["firma"][0])
+        )
+
+    testo = SORGENTE.read_text(encoding="utf-8")
+    prima, dopo = testo.split(r"\schedaSezione{2}", 1)
+    frecce_prima, frecce_dopo = prima.count("\\freccia"), dopo.count("\\freccia")
+    assert frecce_prima == 2 and frecce_dopo == 0, (
+        f"le frecce del sorgente sono {frecce_prima} nel Campo di Esistenza e "
+        f"{frecce_dopo} dopo: devono essere due, e tutte nella prima sezione"
+    )
+
+
+def test_il_segno_sa_fallire(tmp_path: Path) -> None:
+    """Rimessa la freccia in una riga delle Operazioni, la misura del segno la nomina.
+
+    Una prova che non può fallire non è una prova: si ricompila la scheda con il
+    «Prodotto» come era prima del 28/11 (ⁿ√(∎)·ⁿ√(▲) → ⁿ√(∎·▲)) e si verifica che il
+    conteggio delle uguaglianze scenda a zero e che la firma dei colori torni a
+    nominare il grigio della freccia. Se questo test passasse, quello qui sopra
+    sarebbe cieco.
+    """
+    sorgente = SORGENTE.read_text(encoding="utf-8")
+    nuovo = (
+        "\\radice[n]{\\formaTriangolo}\n"
+        "         \\;=\\;\\radice[n]{\\formaQuadrato\\cdot\\formaTriangolo}"
+    )
+    vecchio = nuovo.replace("\\;=\\;", "\\;\\freccia\\;")
+    assert nuovo in sorgente, (
+        "il sorgente è cambiato di forma: questa prova non sa più rimettere la freccia "
+        f"del «Prodotto» — non trovo {nuovo!r}"
+    )
+    pdf = costruisci(tmp_path / "freccia", sorgente.replace(nuovo, vecchio))
+    misure = _misura(pdf, tmp_path / "misura-freccia")
+    caratteri_schema = misure["Prodotto"]["caratteri"][0]
+    assert caratteri_schema["="] == 0, (
+        "rimessa la freccia, il «Prodotto» conta ancora "
+        f"{caratteri_schema['=']} uguaglianze nello schema: la misura del segno non se ne "
+        "accorge"
+    )
+    assert "grigio" in misure["Prodotto"]["firma"][0], (
+        "rimessa la freccia, la firma del «Prodotto» non la nomina: le forme sono "
+        + ", ".join(misure["Prodotto"]["firma"][0])
+    )
+
+
 def test_portar_dentro_manda_il_fattore_a_destra(nostro: dict[str, dict[str, object]]) -> None:
     """L'ORDINE, misurato sul disegno: il fattore che entra va DOPO ciò che era già dentro.
 
@@ -594,20 +684,24 @@ def test_portar_dentro_manda_il_fattore_a_destra(nostro: dict[str, dict[str, obj
     nemmeno l'inchiostro (le stesse forme). Lo dice la firma dei colori, che è la
     sequenza delle forme lette da sinistra a destra:
 
-        schema   ∎ · ⁿ√(▲)  →  ⁿ√(▲ · ∎ⁿ)      blu, rosso, [freccia], rosso, blu
+        schema   ∎ · ⁿ√(▲)  =  ⁿ√(▲ · ∎ⁿ)      blu, rosso, rosso, blu
         esempio  ● · ²√(▲)  =  ²√(▲ · ●²)      verde, rosso, verde
 
     Il quadrato (blu) è il fattore che entra, il triangolo (rosso) è ciò che era già
-    sotto radice, il cerchio (verde) è il fattore dell'esempio. Prima della correzione
-    la firma era quella di «Portar fuori» — blu, rosso, [freccia], BLU, ROSSO: la
-    stessa uguaglianza letta nell'altro verso. Se il fattore rientra a sinistra, questo
-    test è rosso e dice in che ordine sono le forme.
+    sotto radice, il cerchio (verde) è il fattore dell'esempio. Due note di forma:
+    dal 28/11 il segno fra i due lati è «=» e non più la freccia, quindi il grigio
+    non separa più le due metà (l'«=» è testo nero, non un colore della palette) e
+    i due rossi si fondono in una voce sola; e il COLORE non è un caso: prima della
+    correzione la firma era quella di «Portar fuori» — blu, rosso, BLU, ROSSO, la
+    stessa uguaglianza letta nell'altro verso (blu, rosso, blu, rosso). Se il fattore
+    rientra a sinistra, questo test è rosso e dice in che ordine sono le forme.
     """
     firma = nostro["Portar dentro"]["firma"]
-    assert firma[0] == ("blu", "rosso", "grigio", "rosso", "blu"), (
+    assert firma[0] == ("blu", "rosso", "blu"), (
         "«Portar dentro», schema: le forme sono " + ", ".join(firma[0]) + " — il fattore "
         "che entra (blu) deve stare a DESTRA di ciò che era già dentro (rosso): "
-        "atteso blu, rosso, [freccia], rosso, blu"
+        "atteso blu, rosso, blu (∎ⁿ·ⁿ√(▲) = ⁿ√(▲ · ∎ⁿ)); l'ordine sbagliato è "
+        "blu, rosso, blu, rosso"
     )
     assert firma[1] == ("verde", "rosso", "verde"), (
         "«Portar dentro», esempio: le forme sono " + ", ".join(firma[1]) + " — atteso "
@@ -615,55 +709,100 @@ def test_portar_dentro_manda_il_fattore_a_destra(nostro: dict[str, dict[str, obj
     )
 
 
-def test_cambiare_indice_va_dall_indice_piccolo_al_grande(
+def test_cambiare_indice_mostra_i_due_passi_e_tutti_i_fattori(
     nostro: dict[str, dict[str, object]]
 ) -> None:
-    """La semplificazione si legge al CONTRARIO: ³√(∎) = ⁶√(∎²), l'indice si moltiplica.
+    """L'indice si COSTRUISCE: ³√(∎³·▲⁴) = ²·³√((∎³)²·(▲⁴)²) = ⁶√(∎⁶·▲⁸).
 
-    Ordine dell'operatore (27/11/2026): il titolo è «Cambiare l'indice della radice» e
-    la formula va da sinistra (indice 3) a destra (indice 6), non il contrario. Qui
-    l'ordine si legge dalle POSIZIONI delle parole estratte — il 3 dev'essere a
-    sinistra del 6, e l'esponente 2 attaccato al 6 — e nella colonna dello schema
-    l'ultima parola della riga dev'essere la «k» dell'esponente, non l'«n» dell'indice.
+    Ordine dell'operatore (27/11/2026, sera, con screenshot): «vorrei un passaggio in
+    più dove si vede 2×3 e poi il passaggio dopo 6», e «il radicando potrebbe essere
+    più complesso: un quadrato alla 3 e un triangolo alla 4, per far vedere che
+    l'esponente va applicato a tutti». Le due cose si misurano sui CARATTERI della
+    cella — le forme, i segni di radice e le frecce sono disegnati, i numeri sono
+    caratteri:
+
+        esempio  ∎³·▲⁴ = (∎³)²·(▲⁴)² = ∎⁶·▲⁸
+                 «=» ×2      il passaggio intermedio c'è, non è saltato
+                 «6» ×2      l'indice ⁶ e l'esponente ⁶
+                 «8» ×1      l'ottavo: il 2 si è applicato anche alla ▲⁴
+                 «2» ×3      il 2 dell'indice ²·³ e i due esponenti al quadrato
+        schema   ⁿ√(∎·▲) → ⁿ·ᵏ√((∎)ᵏ·(▲)ᵏ)
+                 «k» ×3      quella dell'indice n·k e le DUE degli esponenti
+
+    Prima della correzione l'esempio aveva UN «=», nessun «8» e un solo fattore
+    (³√(∎) = ⁶√(∎²)): ognuno di questi conteggi era più basso, e lo dice il test che
+    rimette il sorgente di prima (``test_il_passo_in_piu_sa_fallire``).
     """
+    caratteri_schema, caratteri_esempio = nostro["Cambiare l'indice della radice"]["caratteri"]
     schema, esempio = nostro["Cambiare l'indice della radice"]["parole"]
+
+    assert esempio[0][0] == "3", (
+        "«Cambiare l'indice», esempio: la prima parola è «"
+        + esempio[0][0] + "» e non l'indice 3 della radice di partenza — la formula si "
+        "legge al contrario (³√(…), non ⁶√(…))"
+    )
+    assert caratteri_esempio["="] == 2, (
+        "«Cambiare l'indice», esempio: "
+        + str(caratteri_esempio["="]) + " uguaglianze invece di 2 — il passaggio «²·³» "
+        "non deve essere saltato per far stare l'esempio in una riga"
+    )
+    assert caratteri_esempio["2"] == 3, (
+        "«Cambiare l'indice», esempio: il «2» compare "
+        + str(caratteri_esempio["2"]) + " volte invece di 3 — attese l'indice ²·³ e i due "
+        "esponenti (∎³)²·(▲⁴)²"
+    )
+    assert caratteri_esempio["6"] == 2, (
+        "«Cambiare l'indice», esempio: il «6» compare "
+        + str(caratteri_esempio["6"]) + " volte invece di 2 — attesi l'indice ⁶ e l'esponente ⁶"
+    )
+    assert caratteri_esempio["8"] == 1, (
+        "«Cambiare l'indice», esempio: manca l'esponente «8» sulla ▲⁴ — l'esponente 2 "
+        "deve applicarsi a TUTTI i fattori del radicando, non solo al primo"
+    )
+    assert caratteri_schema["k"] == 3, (
+        "«Cambiare l'indice», schema: le «k» sono " + str(caratteri_schema["k"])
+        + " invece di 3 — attese quella dell'indice ⁿ·ᵏ e le DUE degli esponenti "
+        "((∎)ᵏ·(▲)ᵏ)"
+    )
     assert schema[0][0] == "n" and schema[-1][0] == "k", (
         "«Cambiare l'indice», schema: la riga comincia con "
         + schema[0][0] + " e finisce con " + schema[-1][0] + " — deve cominciare con l'indice "
-        "«n» della radice di sinistra e finire con la «k» dell'esponente di destra "
-        "(ⁿ√(∎) → ⁿ·ᵏ√(∎ᵏ))"
-    )
-    x = {testo: posizione for testo, posizione in esempio}
-    for atomo in ("3", "6", "2", "="):
-        assert atomo in x, f"manca «{atomo}» nell'esempio di «Cambiare l'indice»: {esempio}"
-    assert x["3"] < x["6"], (
-        f"l'esempio ha il 6 a sinistra del 3 (3 a {x['3']:.1f} pt, 6 a {x['6']:.1f} pt): "
-        "è la lettura di prima — deve essere ³√(∎) = ⁶√(∎²)"
-    )
-    assert x["2"] > x["6"], (
-        f"l'esponente 2 non è attaccato al radicando di destra (6 a {x['6']:.1f} pt, "
-        f"2 a {x['2']:.1f} pt)"
+        "«n» della radice di sinistra e finire con la «k» dell'esponente di destra"
     )
 
 
-def test_l_ordine_delle_due_formule_sa_fallire(
+def test_l_ordine_e_il_passo_in_piu_sanno_fallire(
     tmp_path: Path, nostro: dict[str, dict[str, object]]
 ) -> None:
-    """Rimesse le due formule nell'ordine di prima, la misura dell'ordine le nomina.
+    """Rimesse le formule di prima, le due misure nuove le nominano.
 
-    Una prova d'ordine che non può fallire non è una prova: si ricompila la scheda con
-    le due formule girate come erano fino al 26/11 (²√(●² · ▲) e ⁶√(∎²) = ³√(∎)) e si
-    verifica che la firma dei colori e la posizione delle parole cambino — cioè che i
-    due test qui sopra sarebbero rossi su quel sorgente.
+    Una prova che non può fallire non è una prova. Qui si ricompila la scheda con le
+    formule come erano prima delle due correzioni del 27/11 — il fattore che entra a
+    sinistra (²√(●² · ▲)), l'indice già calcolato e il radicando con un fattore solo
+    (³√(∎) = ⁶√(∎²)) — e si verifica che:
+
+    * la firma dei colori di «Portar dentro» torni quella di «Portar fuori»
+      (blu, rosso, [freccia], blu, rosso): la misura dell'ordine se ne accorge;
+    * l'esempio di «Cambiare l'indice» scenda a UNA uguaglianza e perda l'esponente
+      «8»: la misura del passo in più e del secondo fattore se ne accorge.
+
+    Se questo test passasse, i due test qui sopra sarebbero ciechi.
     """
     sorgente = SORGENTE.read_text(encoding="utf-8")
     girate = [
         (
-            "{$\\radice[n]{\\formaQuadrato}\n         \\;\\freccia\\;\\radice[n\\cdot k]{\\formaQuadrato^{k}}$}",
-            "{$\\radice[n\\cdot k]{\\formaQuadrato^{k}}\n         \\;\\freccia\\;\\radice[n]{\\formaQuadrato}$}",
+            # lo schema: dai due fattori con l'esponente su ognuno alla forma di prima
+            "{$\\radice[n]{\\formaQuadrato\\cdot\\formaTriangolo}\n"
+            "         \\;=\\;\\radice[n\\cdot k]{(\\formaQuadrato)^{k}\\cdot(\\formaTriangolo)^{k}}$}",
+            "{$\\radice[n\\cdot k]{\\formaQuadrato^{k}}\n"
+            "         \\;=\\;\\radice[n]{\\formaQuadrato}$}",
         ),
         (
-            "{$\\radice[3]{\\formaQuadrato}\n         =\\radice[6]{\\formaQuadrato^{2}}$}",
+            # l'esempio: dai due passi al passo solo, con l'indice già calcolato
+            "{$\\radice[3]{\\formaQuadrato^{3}\\cdot\\formaTriangolo^{4}}\n"
+            "         =\\radice[2\\cdot 3]{(\\formaQuadrato^{3})^{2}\\cdot(\\formaTriangolo^{4})^{2}}$\\par\\vspace{3pt}\n"
+            "        $\\phantom{\\radice[3]{\\formaQuadrato^{3}\\cdot\\formaTriangolo^{4}}}\n"
+            "         =\\radice[6]{\\formaQuadrato^{6}\\cdot\\formaTriangolo^{8}}$}",
             "{$\\radice[6]{\\formaQuadrato^{2}}\n         =\\radice[3]{\\formaQuadrato}$}",
         ),
         (
@@ -678,8 +817,8 @@ def test_l_ordine_delle_due_formule_sa_fallire(
     mutato = sorgente
     for nuovo, vecchio in girate:
         assert nuovo in mutato, (
-            "il sorgente è cambiato di forma: la prova d'ordine non sa più girarlo — "
-            f"non trovo {nuovo!r}"
+            "il sorgente è cambiato di forma: questa prova non sa più rimettere le "
+            f"formule di prima — non trovo {nuovo!r}"
         )
         mutato = mutato.replace(nuovo, vecchio)
 
@@ -687,14 +826,16 @@ def test_l_ordine_delle_due_formule_sa_fallire(
     assert pagine(pdf) == 1
     misure = _misura(pdf, tmp_path / "misura-girata")
 
-    assert misure["Portar dentro"]["firma"][0] == ("blu", "rosso", "grigio", "blu", "rosso"), (
+    assert misure["Portar dentro"]["firma"][0] == ("blu", "rosso", "blu", "rosso"), (
         "girate le formule, la firma di «Portar dentro» dovrebbe essere quella di "
-        "«Portar fuori»: la misura dell'ordine non si è accorta del giro"
+        "«Portar fuori» (blu, rosso, blu, rosso): la misura dell'ordine non si è "
+        "accorta del giro"
     )
-    esempio = {testo: posizione for testo, posizione in misure["Cambiare l'indice della radice"]["parole"][1]}
-    assert esempio["6"] < esempio["3"], (
-        "girata la formula, il 6 dovrebbe tornare a sinistra del 3: la misura "
-        "dell'ordine non se ne accorge"
+    caratteri_esempio = misure["Cambiare l'indice della radice"]["caratteri"][1]
+    assert caratteri_esempio["="] == 1 and "8" not in caratteri_esempio, (
+        "rimesso il passo solo (³√(∎) = ⁶√(∎²)) l'esempio conta ancora "
+        f"{caratteri_esempio['=']} uguaglianze e gli esponenti {sorted(caratteri_esempio)}: "
+        "la misura del passo in più e del secondo fattore non se ne accorge"
     )
 
 

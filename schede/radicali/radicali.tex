@@ -16,6 +16,28 @@
 %%      radice»: ³√(▲) = ⁶√(▲²), cioè l'indice si moltiplica, non si divide.
 %%  Le altre sezioni, la libreria e la palette non si toccano.
 %%
+%%  LE DUE CORREZIONI DELLA SERA (ordine dell'operatore, 27/11/2026, ore 19:15,
+%%  con screenshot) — sempre nella riga «Cambiare l'indice della radice»:
+%%  (3) il PASSO IN PIÙ: l'indice si costruisce sotto gli occhi, prima il
+%%      prodotto e poi il risultato — ³√(∎³·▲⁴) = ²·³√(…) = ⁶√(…), due
+%%      uguaglianze e non una. Il 6 non compare già calcolato.
+%%  (4) il RADICANDO con DUE fattori (∎³·▲⁴): l'esponente 2 si applica a
+%%      TUTTI i fattori, e in fondo si leggono i due esponenti ∎⁶·▲⁸.
+%%  Fra i due passi c'è «=» e non una freccia: le tre scritture sono la
+%%  STESSA radice (è la proprietà invariantiva), e l'operatore stesso ha
+%%  scritto la catena con gli uguali.
+%%
+%%  IL SEGNO DELLE FORMULE GENERALI (ordine dell'operatore, 28/11/2026, ore
+%%  04:32): «le altre parti invece dove ci sono le frecce in realtà va
+%%  l'uguale, come è negli esempi: gli esempi sono corretti con l'uguale,
+%%  invece la prima colonna ha la freccia ma in realtà è uguale». Quindi
+%%  nella colonna «Schema visivo» di TUTTE le righe delle Operazioni e della
+%%  Semplificazione il segno è «=»: la formula generale è un'UGUAGLIANZA, non
+%%  una trasformazione — a·ⁿ√(b) = ⁿ√(b·aⁿ), non a·ⁿ√(b) → ⁿ√(b·aⁿ).
+%%  La freccia RESTA nel solo «Campo di Esistenza», dove vuol dire «porta a»
+%%  (ⁿ√(∎) → ∎ ≥ 0): quella parte, ha detto, «va bene». Gli esempi numerici
+%%  avevano già «=» e non si toccano.
+%%
 %%  Qui non c'è grafica: tutto sta in ../schede.sty. Le formule sono quelle
 %%  della scheda dell'operatore (il PDF Chromium «Schema sui Radicali»,
 %%  124364 B, in tests/golden/schede/) e quelle della seconda scheda: nessuna
@@ -66,7 +88,7 @@
 
   \riga{\voce{Somma e sottrazione}{(solo radicali simili)}}
        {$\mathbf{a}\,\radice[n]{\formaQuadrato}\;\pm\;\mathbf{b}\,\radice[n]{\formaQuadrato}
-         \;\freccia\;(a\pm b)\,\radice[n]{\formaQuadrato}$\par\vspace{3pt}
+         \;=\;(a\pm b)\,\radice[n]{\formaQuadrato}$\par\vspace{3pt}
         {\footnotesize\color{schedeGrigio}Con radici diverse:
          $a\radice{\formaQuadrato}+b\radice{\formaTriangolo}$ resta così}}
        {$3\radice{\formaQuadrato}+5\radice{\formaQuadrato}
@@ -77,20 +99,20 @@
 
   \riga{\voce{Prodotto}{(moltiplicazione)}}
        {$\radice[n]{\formaQuadrato}\cdot\radice[n]{\formaTriangolo}
-         \;\freccia\;\radice[n]{\formaQuadrato\cdot\formaTriangolo}$}
+         \;=\;\radice[n]{\formaQuadrato\cdot\formaTriangolo}$}
        {$\radice[3]{\formaQuadrato}\cdot\radice[3]{\formaTriangolo}
          =\radice[3]{\formaQuadrato\cdot\formaTriangolo}$}
 
   \riga{\voce{Divisione}{(quoziente)}}
        {$\radice[n]{\formaQuadrato}:\radice[n]{\formaTriangolo}
-         \;\freccia\;\radice[n]{\formaQuadrato:\formaTriangolo}$\par\vspace{3pt}
+         \;=\;\radice[n]{\formaQuadrato:\formaTriangolo}$\par\vspace{3pt}
         {\footnotesize\color{schedeGrigio}(con $\formaTriangolo\neq 0$)}}
        {$\radice[4]{\formaQuadrato}:\radice[4]{\formaTriangolo}
          =\radice[4]{\formaQuadrato:\formaTriangolo}$}
 
   \riga{\voce{Potenza di radice}{}}
        {$(\radice[n]{\formaQuadrato})^{k}
-         \;\freccia\;\radice[n]{\formaQuadrato^{k}}$}
+         \;=\;\radice[n]{\formaQuadrato^{k}}$}
        {$(\radice[3]{\formaQuadrato})^{2}
          =\radice[3]{\formaQuadrato^{2}}$\par\vspace{3pt}
         $(2\radice[3]{\formaQuadrato})^{2}
@@ -98,7 +120,7 @@
 
   \riga{\voce{Radice di radice}{}}
        {$\radice[m]{\radice[n]{\formaQuadrato}}
-         \;\freccia\;\radice[m\cdot n]{\formaQuadrato}$}
+         \;=\;\radice[m\cdot n]{\formaQuadrato}$}
        {$\radice[3]{\radice[2]{\formaQuadrato}}
          =\radice[3\cdot 2]{\formaQuadrato}
          =\radice[6]{\formaQuadrato}$}
@@ -118,20 +140,22 @@ radice: è la stessa radice scritta in un altro modo.}
 \begin{schedaTabella}{Cosa si fa}{Schema visivo (stesso numero $n$)}{Esempio}
 
   \riga{\voce{Cambiare l'indice della radice}{(moltiplicare per $k$)}}
-       {$\radice[n]{\formaQuadrato}
-         \;\freccia\;\radice[n\cdot k]{\formaQuadrato^{k}}$}
-       {$\radice[3]{\formaQuadrato}
-         =\radice[6]{\formaQuadrato^{2}}$}
+       {$\radice[n]{\formaQuadrato\cdot\formaTriangolo}
+         \;=\;\radice[n\cdot k]{(\formaQuadrato)^{k}\cdot(\formaTriangolo)^{k}}$}
+       {$\radice[3]{\formaQuadrato^{3}\cdot\formaTriangolo^{4}}
+         =\radice[2\cdot 3]{(\formaQuadrato^{3})^{2}\cdot(\formaTriangolo^{4})^{2}}$\par\vspace{3pt}
+        $\phantom{\radice[3]{\formaQuadrato^{3}\cdot\formaTriangolo^{4}}}
+         =\radice[6]{\formaQuadrato^{6}\cdot\formaTriangolo^{8}}$}
 
   \riga{\voce{Portar fuori}{(se il radicando è un prodotto)}}
        {$\radice[n]{\formaQuadrato^{n}\cdot\formaTriangolo}
-         \;\freccia\;\formaQuadrato\cdot\radice[n]{\formaTriangolo}$}
+         \;=\;\formaQuadrato\cdot\radice[n]{\formaTriangolo}$}
        {$\radice[3]{\formaQuadrato^{3}\cdot\formaTriangolo}
          =\formaQuadrato\cdot\radice[3]{\formaTriangolo}$}
 
   \riga{\voce{Portar dentro}{(il fattore davanti)}}
        {$\formaQuadrato\cdot\radice[n]{\formaTriangolo}
-         \;\freccia\;\radice[n]{\formaTriangolo\cdot\formaQuadrato^{n}}$}
+         \;=\;\radice[n]{\formaTriangolo\cdot\formaQuadrato^{n}}$}
        {$\formaCerchio\cdot\radice[2]{\formaTriangolo}
          =\radice[2]{\formaTriangolo\cdot\formaCerchio^{2}}$}
 
