@@ -25,6 +25,19 @@
       "updated": "2026-11-27",
       "commit": "aaee25d",
       "versionSource": "versions"
+    },
+    {
+      "id": "polinomi/polinomi",
+      "file": "polinomi/polinomi.pdf",
+      "url": "/schede/polinomi/polinomi.pdf",
+      "title": "I Polinomi: Schema Visivo",
+      "subtitle": "Operazioni e prodotti notevoli — una pagina",
+      "order": 30,
+      "sha256": "99edfd9707ae87e669bbf06a916506963793a3095f49f6e2242760e9fee9c243",
+      "bytes": 67654,
+      "updated": "2026-11-27",
+      "commit": "0d16293",
+      "versionSource": "versions"
     }
   ]
 }

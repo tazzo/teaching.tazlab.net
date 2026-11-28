@@ -21,7 +21,7 @@ schede/
 ├── polinomi/
 │   ├── Makefile          ← make polinomi.pdf
 │   ├── polinomi.tex      ← «I Polinomi: Schema Visivo» (operazioni e prodotti notevoli)
-│   └── polinomi.pdf      ← compilata (non è in schede.json: non è pubblicata sul sito)
+│   └── polinomi.pdf      ← compilata, pubblicata su /schede/polinomi/polinomi.pdf
 ├── prova-palette.sh      ← la prova che il blu si cambia in un punto solo (tutte le schede)
 └── README.md             ← questo file
 ```

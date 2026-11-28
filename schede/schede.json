@@ -11,6 +11,12 @@
       "title": "Le Potenze: Schema Visivo",
       "subtitle": "Operazioni con la stessa base, stesso esponente e casi particolari — una pagina",
       "order": 20
+    },
+    {
+      "file": "polinomi/polinomi.pdf",
+      "title": "I Polinomi: Schema Visivo",
+      "subtitle": "Operazioni e prodotti notevoli — una pagina",
+      "order": 30
     }
   ]
 }
