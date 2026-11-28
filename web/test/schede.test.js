@@ -64,9 +64,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const openSheets = async () => {
+// How many rows to wait for: by default the fixture's, but a test that stubs its own
+// /api/schede answer says its own count — the fixture grew from one sheet to two on
+// 2026-11-27 (potenze joined radicali) and this helper was still waiting for two rows
+// while the test had stubbed a single one, which made a correct page look empty.
+const openSheets = async (attese = sheets.schede.length) => {
   await goTo("#/schede");
-  await vi.waitFor(() => expect(view().querySelectorAll(".scheda")).toHaveLength(sheets.schede.length));
+  await vi.waitFor(() => expect(view().querySelectorAll(".scheda")).toHaveLength(attese));
   return [...view().querySelectorAll(".scheda")];
 };
 
@@ -143,7 +147,7 @@ describe("the sheets section", () => {
     vi.stubGlobal("fetch", stubFetch({
       "/api/schede": ok(noCommit),
     }));
-    const [row] = await openSheets();
+    const [row] = await openSheets(noCommit.schede.length);
     expect(row.querySelector(".scheda-version").textContent)
       .toBe(strings["ui.schede_compiled"].replace("{date}", SHEET.updated));
   });
