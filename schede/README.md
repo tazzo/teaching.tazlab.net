@@ -22,6 +22,10 @@ schede/
 │   ├── Makefile          ← make polinomi.pdf
 │   ├── polinomi.tex      ← «I Polinomi: Schema Visivo» (operazioni e prodotti notevoli)
 │   └── polinomi.pdf      ← compilata, pubblicata su /schede/polinomi/polinomi.pdf
+├── monomi/
+│   ├── Makefile          ← make monomi.pdf
+│   ├── monomi.tex        ← «I Monomi: Schema Visivo» (le quattro operazioni, regola ed esempio)
+│   └── monomi.pdf        ← compilata, pubblicata su /schede/monomi/monomi.pdf
 ├── prova-palette.sh      ← la prova che il blu si cambia in un punto solo (tutte le schede)
 └── README.md             ← questo file
 ```
@@ -31,6 +35,7 @@ schede/
 | file | che cos'è | pagine |
 |---|---|---|
 | `polinomi/polinomi.pdf` | **I Polinomi: Schema Visivo** — le operazioni con i polinomi (somma, sottrazione, monomio per polinomio, polinomio per polinomio) e i prodotti notevoli (quadrato e cubo di binomio, differenza di quadrati, quadrato di trinomio), con le **frecce curve** che mostrano quale termine moltiplica quale | 1 |
+| `monomi/monomi.pdf` | **I Monomi: Schema Visivo** — le quattro operazioni con la regola accanto all'esempio: somma algebrica (solo monomi simili), moltiplicazione (coefficienti e segni, esponenti sommati), divisione (coefficienti divisi, esponenti sottratti), potenza di monomio (coefficiente alla potenza, esponenti moltiplicati). Nessuna forma colorata: le sue formule sono lettere | 1 |
 | `radicali/radicali.pdf` | **I Radicali: la Scheda Unica** — campo di esistenza (indice pari, dispari, più radici pari), operazioni (somma e sottrazione, prodotto, divisione, potenza di radice, radice di radice) e semplificazione (la proprietà invariantiva, portar fuori, portar dentro) | 1 |
 | `potenze/potenze.pdf` | **Le Potenze: Schema Visivo** — operazioni con la stessa base (prodotto, quoziente, potenza di potenza) e stesso esponente con i casi particolari (prodotto e quoziente con lo stesso esponente, esponente zero, uno, negativo), ogni proprietà col suo esempio numerico accanto | 1 |
 
@@ -166,6 +171,12 @@ com'era.
 cd schede
 ./prova-palette.sh
 ```
+
+**Una scheda senza forme.** I monomi (30/11/2026) sono lettere — `a`, `b`,
+`x`, `y` — e non basi da colorare: la loro scheda non ha legenda e non usa
+nessuna forma. Una forma che non porta un significato non si disegna: il
+colore dice *quale* base, e se le basi sono già nominate dalla lettera un
+quadrato blu al posto di `a` confonderebbe invece di chiarire.
 
 ## 6. Cosa finisce sul sito (`teaching.tazlab.net/schede/…`)
 

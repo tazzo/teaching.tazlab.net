@@ -1,0 +1,92 @@
+%% ---------------------------------------------------------------------
+%%  I Monomi: Schema Visivo — le quattro operazioni con la regola accanto
+%%  all'esempio, in UNA pagina A4.
+%%
+%%  Ordine dell'operatore (30/11/2026): «riprodurre questa scheda con lo
+%%  schema visivo delle altre e pubblicarla nella sezione schede e online».
+%%  Il suo PDF è «Operazioni con i Monomi» (93449 byte, LuaTeX, una
+%%  pagina, quattro voci con regola ed esempio); è il metro del contenuto:
+%%  le quattro voci, i cinque esempi e le quattro regole sono le sue,
+%%  parola per parola, e nessuna è tolta per far stare la pagina.
+%%
+%%  LO SCHEMA È QUELLO DELLA COLLANA, non un rifacimento suo: testata con
+%%  titolo e occhiello, sezioni numerate con la barretta blu, tabella a tre
+%%  colonne (operazione / esempio / regola a parole), piede «Schema di
+%%  Matematica — I Monomi» con «Pagina 1 di 1». Il suo foglio è una lista
+%%  piatta di quattro blocchi; qui le quattro voci si dividono in due
+%%  sezioni come nelle altre schede — la somma sta da sola perché ha una
+%%  condizione che le altre non hanno («solo monomi simili»), le tre
+%%  moltiplicative stanno insieme perché agiscono su coefficienti ed
+%%  esponenti. Nessuna parola del suo foglio è cambiata: cambia solo dove
+%%  cade il filo blu.
+%%
+%%  Niente forme colorate in questa scheda: le sue formule sono lettere
+%%  (a, b, x, y), non le forme della legenda delle potenze. Le forme
+%%  portano un significato quando ci sono; inventarne qui sarebbe un
+%%  colore che non dice niente.
+%%
+%%  Qui non c'è grafica: tutto sta in ../schede.sty.
+%% ---------------------------------------------------------------------
+\documentclass[10pt]{article}
+\usepackage{schede}
+
+%% Testata e piede dentro la zona che ogni stampante sa stampare.
+\schedaMarginiSicuri
+%% Quattro righe, alcune su due linee, in una pagina: si toglie respiro
+%% agli SPAZI, non al testo (la regola della libreria).
+\schedaCompatta
+
+\schedaTitolo{I Monomi: Schema Visivo}
+             {Somma \textperiodcentered\ Prodotto \textperiodcentered\ Divisione \textperiodcentered\ Potenza}
+\schedaPiede{Schema di Matematica — I Monomi}
+
+\begin{document}
+
+%% =====================================================================
+\schedaSezione{1}{La Somma Algebrica}
+%% =====================================================================
+%%  La colonna dell'esempio è più larga della regola quanto basta alle
+%%  formule lunghe (la potenza ha due passaggi): le tre colonne restano
+%%  tre colonne anche su uno schermo di telefono, senza sovrapporsi.
+\schedaColonne{0.20}{0.34}{0.46}
+\begin{schedaTabella}{Operazione}{Esempio}{Regola a parole}
+
+  \riga{\voce{Somma algebrica}{(addizione e sottrazione)}}
+       {$3a^{2}b+5a^{2}b=8a^{2}b$\par\vspace{2pt}
+        $7xy-2xy=5xy$}
+       {Si possono sommare solo \textbf{monomi simili} (stessa parte
+        letterale). Si sommano i coefficienti numerici e si copia la parte
+        letterale identica.}
+
+\end{schedaTabella}
+
+%% =====================================================================
+\schedaSezione{2}{Prodotto, Divisione e Potenza}
+%% =====================================================================
+\schedaColonne{0.20}{0.34}{0.46}
+\begin{schedaTabella}{Operazione}{Esempio}{Regola a parole}
+
+  \riga{\voce{Moltiplicazione}{}}
+       {$(2a^{2}b)\cdot(-3ab^{3})=-6a^{3}b^{4}$}
+       {Si moltiplicano i coefficienti numerici (attenzione ai segni!).
+        Per le lettere: si \textbf{sommano gli esponenti} delle lettere
+        uguali. Le lettere «sole» si copiano come sono.}
+
+  \riga{\voce{Divisione}{}}
+       {$(10x^{5}y^{3}):(2x^{2}y)=5x^{3}y^{2}$}
+       {Si dividono i coefficienti numerici. Per la parte letterale: si
+        \textbf{sottraggono gli esponenti} delle lettere uguali.}
+
+  %% La potenza è l'unica con due passaggi nel suo foglio: il coefficiente
+  %% elevato (segno compreso) e poi il risultato. La seconda linea comincia
+  %% con «=», come nel suo PDF.
+  \riga{\voce{Potenza di monomio}{}}
+       {$(-2a^{3}b^{4})^{2}=(-2)(-2)a^{3\cdot 2}b^{4\cdot 2}$\par\vspace{2pt}
+        $=4a^{6}b^{8}$}
+       {Si eleva il coefficiente alla potenza (segno $-$ con esponente
+        dispari resta $-$, con pari diventa $+$). Per le lettere: si
+        \textbf{moltiplicano gli esponenti} per l'esponente esterno.}
+
+\end{schedaTabella}
+
+\end{document}
