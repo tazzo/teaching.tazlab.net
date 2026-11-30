@@ -46,10 +46,10 @@
       "title": "I Monomi: Schema Visivo",
       "subtitle": "Le quattro operazioni, regola ed esempio — una pagina",
       "order": 40,
-      "sha256": "f28335139e5cc0fd66a4254c626db492b99e1a4e963f2d98ded8683633a1ad7f",
-      "bytes": 79848,
+      "sha256": "403d824aa6841314656a22199079f3f48b469604de78d62ce3074e5fb87f89e5",
+      "bytes": 80876,
       "updated": "2026-11-30",
-      "commit": "ecd28fc",
+      "commit": "07a03bf",
       "versionSource": "versions"
     }
   ]
