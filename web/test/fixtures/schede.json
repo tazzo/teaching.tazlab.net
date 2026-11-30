@@ -38,6 +38,19 @@
       "updated": "2026-11-27",
       "commit": "0d16293",
       "versionSource": "versions"
+    },
+    {
+      "id": "monomi/monomi",
+      "file": "monomi/monomi.pdf",
+      "url": "/schede/monomi/monomi.pdf",
+      "title": "I Monomi: Schema Visivo",
+      "subtitle": "Le quattro operazioni, regola ed esempio — una pagina",
+      "order": 40,
+      "sha256": "f28335139e5cc0fd66a4254c626db492b99e1a4e963f2d98ded8683633a1ad7f",
+      "bytes": 79848,
+      "updated": "2026-11-30",
+      "commit": "ecd28fc",
+      "versionSource": "versions"
     }
   ]
 }

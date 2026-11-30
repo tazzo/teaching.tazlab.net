@@ -402,18 +402,48 @@ def test_il_pdf_committato_e_quello_che_il_sorgente_produce() -> None:
 
 
 def test_la_scheda_e_dichiarata_nel_manifest() -> None:
-    """Pubblicare è una decisione: la voce nel manifest con il suo ordine e il suo sha256."""
+    """Pubblicare è una decisione: la voce nel manifest con il suo ordine — e i numeri veri altrove.
+
+    Il manifest dichiara QUALI schede escono e in che ordine; lo sha256 e i byte non si
+    scrivono lì a mano (le altre tre voci non li hanno): `app/schede.py` li calcola dai
+    **byte che serve**, così una dichiarazione non può sopravvivere al file che descrive.
+    I numeri veri stanno nel fixture della pagina, che è la copia di `/api/schede`:
+    questo test li tiene attaccati al PDF committato.
+    """
     voci = json.loads(MANIFEST.read_text(encoding="utf-8"))["schede"]
     nostra = next((v for v in voci if v["file"] == "monomi/monomi.pdf"), None)
     assert nostra is not None, "schede/schede.json non dichiara monomi/monomi.pdf: non è pubblicata"
     assert nostra["order"] == 40, (
         f"l'ordine è {nostra['order']}: le altre tre sono 10, 20, 30, questa viene dopo"
     )
-    dichiarato = hashlib.sha256(COMMITTATO.read_bytes()).hexdigest()
-    assert nostra["sha256"] == dichiarato, (
-        "lo sha256 nel manifest non è quello del PDF: la pagina annuncerebbe altre byte"
+    assert voci == sorted(voci, key=lambda v: v["order"]), "il manifest non è in ordine di pagina"
+    assert nostra["title"] and nostra["subtitle"], "una scheda senza titolo non si sceglie"
+
+    fixture = json.loads((RADICE / "web" / "test" / "fixtures" / "schede.json")
+                         .read_text(encoding="utf-8"))["schede"]
+    servita = next((s for s in fixture if s["file"] == "monomi/monomi.pdf"), None)
+    assert servita is not None, (
+        "web/test/fixtures/schede.json non ha la scheda: rigenera con "
+        "python web/test/refresh_fixtures.py"
     )
-    assert nostra["bytes"] == COMMITTATO.stat().st_size, "i byte dichiarati non sono quelli del PDF"
+    dati = COMMITTATO.read_bytes()
+    assert servita["sha256"] == hashlib.sha256(dati).hexdigest(), (
+        "lo sha256 della pagina non è quello del PDF committato — ricompilato senza rigenerare "
+        "il fixture?"
+    )
+    assert servita["bytes"] == len(dati), "i byte dichiarati non sono quelli del PDF"
+    assert servita["url"] == "/schede/monomi/monomi.pdf", "l'indirizzo non è quello stabile"
+
+    # la data e il commit che la pagina mostra sono quelli dell'ultimo commit sul PDF
+    ultimo = subprocess.run(
+        ["git", "-C", str(RADICE), "log", "-1", "--format=%cs%x09%h", "--",
+         "schede/monomi/monomi.pdf"],
+        capture_output=True, text=True,
+    ).stdout.strip().split("\t")
+    assert (servita["updated"], servita["commit"]) == (ultimo[0], ultimo[1]), (
+        f"la pagina dice {servita['updated']} / {servita['commit']}, git dice "
+        f"{ultimo[0]} / {ultimo[1]}: rigenera il fixture"
+    )
 
 
 def test_il_confronto_col_suo_pdf_sa_fallire() -> None:

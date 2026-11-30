@@ -17,6 +17,12 @@
       "title": "I Polinomi: Schema Visivo",
       "subtitle": "Operazioni e prodotti notevoli — una pagina",
       "order": 30
+    },
+    {
+      "file": "monomi/monomi.pdf",
+      "title": "I Monomi: Schema Visivo",
+      "subtitle": "Le quattro operazioni, regola ed esempio — una pagina",
+      "order": 40
     }
   ]
 }
