@@ -1,29 +1,26 @@
 %% ---------------------------------------------------------------------
 %%  I Monomi: Schema Visivo — le quattro operazioni con la regola accanto
-%%  all'esempio, in UNA pagina A4.
+%%  all'esempio, in UNA pagina A4, con LE FORME al posto delle lettere.
 %%
-%%  Ordine dell'operatore (30/11/2026): «riprodurre questa scheda con lo
-%%  schema visivo delle altre e pubblicarla nella sezione schede e online».
-%%  Il suo PDF è «Operazioni con i Monomi» (93449 byte, LuaTeX, una
-%%  pagina, quattro voci con regola ed esempio); è il metro del contenuto:
-%%  le quattro voci, i cinque esempi e le quattro regole sono le sue,
-%%  parola per parola, e nessuna è tolta per far stare la pagina.
+%%  Ordine dell'operatore (30/11/2026, il secondo giro): «io intendevo che
+%%  al posto di XY A e b usasse quadrati cerchio triangolo, un'impostazione
+%%  visiva come le altre; invece hai rifatto la scheda praticamente
+%%  identica». Il primo giro aveva copiato le sue formule con le lettere
+%%  (a, b, x, y): qui le lettere NON ci sono più — la parte letterale è
+%%  disegnata con le forme della casa, come nelle potenze.
 %%
-%%  LO SCHEMA È QUELLO DELLA COLLANA, non un rifacimento suo: testata con
-%%  titolo e occhiello, sezioni numerate con la barretta blu, tabella a tre
-%%  colonne (operazione / esempio / regola a parole), piede «Schema di
-%%  Matematica — I Monomi» con «Pagina 1 di 1». Il suo foglio è una lista
-%%  piatta di quattro blocchi; qui le quattro voci si dividono in due
-%%  sezioni come nelle altre schede — la somma sta da sola perché ha una
-%%  condizione che le altre non hanno («solo monomi simili»), le tre
-%%  moltiplicative stanno insieme perché agiscono su coefficienti ed
-%%  esponenti. Nessuna parola del suo foglio è cambiata: cambia solo dove
-%%  cade il filo blu.
+%%  LA LEGENDA, una forma per lettera e la stessa in tutte e quattro le voci
+%%  (il quadrato è «a» nella somma e nella potenza, mai un'altra lettera):
+%%      \formaQuadrato  ->  a        \formaTriangolo  ->  b
+%%      \formaCerchio   ->  x        \formaRombo      ->  y
+%%  Il vincolo dell'operatore è questo: una forma = una lettera, coerente
+%%  in tutta la scheda. Le lettere restano soltanto nelle parole della
+%%  regola («si copia la parte letterale»), mai dentro una formula.
 %%
-%%  Niente forme colorate in questa scheda: le sue formule sono lettere
-%%  (a, b, x, y), non le forme della legenda delle potenze. Le forme
-%%  portano un significato quando ci sono; inventarne qui sarebbe un
-%%  colore che non dice niente.
+%%  Il contenuto è quello del suo PDF «Operazioni con i Monomi» (93449
+%%  byte, tests/golden/schede/monomi-operatore.pdf): quattro voci, le sue
+%%  regole parola per parola, nessuna tolta per far stare la pagina — il
+%%  respiro lo toglie la libreria (\schedaCompatta, \schedaMarginiSicuri).
 %%
 %%  Qui non c'è grafica: tutto sta in ../schede.sty.
 %% ---------------------------------------------------------------------
@@ -32,8 +29,7 @@
 
 %% Testata e piede dentro la zona che ogni stampante sa stampare.
 \schedaMarginiSicuri
-%% Quattro righe, alcune su due linee, in una pagina: si toglie respiro
-%% agli SPAZI, non al testo (la regola della libreria).
+%% Quattro voci in una pagina: si toglie respiro agli SPAZI, non al testo.
 \schedaCompatta
 
 \schedaTitolo{I Monomi: Schema Visivo}
@@ -42,47 +38,75 @@
 
 \begin{document}
 
+%% ---------------------------------------------------------------------
+%%  LA LEGENDA — le forme sono le lettere, e nessuna lettera sta in una
+%%  formula. Una riga sola, in grigio, come nelle potenze.
+%% ---------------------------------------------------------------------
+{\raggedleft\footnotesize\color{schedeGrigio}%
+ Legenda:\quad
+ \formaQuadrato{} \formaTriangolo{} \formaCerchio{} \formaRombo{}
+ = le lettere del monomio \textperiodcentered\ una forma, una lettera\par}
+\vspace{2pt}
+
 %% =====================================================================
 \schedaSezione{1}{La Somma Algebrica}
 %% =====================================================================
-%%  La colonna dell'esempio è più larga della regola quanto basta alle
-%%  formule lunghe (la potenza ha due passaggi): le tre colonne restano
-%%  tre colonne anche su uno schermo di telefono, senza sovrapporsi.
-\schedaColonne{0.20}{0.34}{0.46}
+%%  La colonna dell'esempio è più larga della regola quanto basta ai
+%%  PASSAGGI (il conto degli esponenti si scrive per intero): le tre
+%%  colonne restano tre colonne anche su uno schermo di telefono.
+\schedaColonne{0.19}{0.44}{0.37}
 \begin{schedaTabella}{Operazione}{Esempio}{Regola a parole}
 
+  %% Il passaggio della somma non è sugli esponenti (qui non si toccano): è
+  %% il conto fra i coefficienti, «(3+5)», che è quello che la regola dice.
   \riga{\voce{Somma algebrica}{(addizione e sottrazione)}}
-       {$3a^{2}b+5a^{2}b=8a^{2}b$\par\vspace{2pt}
-        $7xy-2xy=5xy$}
+       {$3\,\formaQuadrato^{2}\formaTriangolo+5\,\formaQuadrato^{2}\formaTriangolo
+         =(3+5)\,\formaQuadrato^{2}\formaTriangolo$\par\vspace{1pt}
+        $=8\,\formaQuadrato^{2}\formaTriangolo$\par\vspace{1pt}
+        $7\,\formaCerchio\formaRombo-2\,\formaCerchio\formaRombo
+         =(7-2)\,\formaCerchio\formaRombo=5\,\formaCerchio\formaRombo$}
        {Si possono sommare solo \textbf{monomi simili} (stessa parte
         letterale). Si sommano i coefficienti numerici e si copia la parte
-        letterale identica.}
+        letterale identica.\par\vspace{2pt}
+        {\footnotesize\color{schedeGrigio}esponenti uguali $\Rightarrow$ si
+         sommano solo i numeri davanti}}
 
 \end{schedaTabella}
 
 %% =====================================================================
 \schedaSezione{2}{Prodotto, Divisione e Potenza}
 %% =====================================================================
-\schedaColonne{0.20}{0.34}{0.46}
+\schedaColonne{0.19}{0.44}{0.37}
 \begin{schedaTabella}{Operazione}{Esempio}{Regola a parole}
 
+  %% IL PASSAGGIO in mezzo (aggiunta dell'operatore, 30/11/2026): fra il
+  %% primo e l'ultimo si scrive il conto degli esponenti per esteso —
+  %% «2+1», «1+3» — e non solo il risultato. Il triangolo senza apice vale
+  %% «△¹», così l'addizione si vede anche lì.
   \riga{\voce{Moltiplicazione}{}}
-       {$(2a^{2}b)\cdot(-3ab^{3})=-6a^{3}b^{4}$}
+       {$(2\,\formaQuadrato^{2}\formaTriangolo)
+         \cdot(-3\,\formaQuadrato\formaTriangolo^{3})
+         =-6\cdot\formaQuadrato^{2+1}\cdot\formaTriangolo^{1+3}$\par\vspace{1pt}
+        $=-6\,\formaQuadrato^{3}\formaTriangolo^{4}$}
        {Si moltiplicano i coefficienti numerici (attenzione ai segni!).
         Per le lettere: si \textbf{sommano gli esponenti} delle lettere
         uguali. Le lettere «sole» si copiano come sono.}
 
   \riga{\voce{Divisione}{}}
-       {$(10x^{5}y^{3}):(2x^{2}y)=5x^{3}y^{2}$}
+       {$(10\,\formaCerchio^{5}\formaRombo^{3})
+         :(2\,\formaCerchio^{2}\formaRombo)
+         =5\cdot\formaCerchio^{5-2}\cdot\formaRombo^{3-1}$\par\vspace{1pt}
+        $=5\,\formaCerchio^{3}\formaRombo^{2}$}
        {Si dividono i coefficienti numerici. Per la parte letterale: si
         \textbf{sottraggono gli esponenti} delle lettere uguali.}
 
   %% La potenza è l'unica con due passaggi nel suo foglio: il coefficiente
-  %% elevato (segno compreso) e poi il risultato. La seconda linea comincia
-  %% con «=», come nel suo PDF.
+  %% elevato (segno compreso) e poi il risultato — qui in mezzo c'è il
+  %% conto degli esponenti, «3·2» e «4·2», come chiede l'operatore.
   \riga{\voce{Potenza di monomio}{}}
-       {$(-2a^{3}b^{4})^{2}=(-2)(-2)a^{3\cdot 2}b^{4\cdot 2}$\par\vspace{2pt}
-        $=4a^{6}b^{8}$}
+       {$(-2\,\formaQuadrato^{3}\formaTriangolo^{4})^{2}
+         =(-2)^{2}\cdot\formaQuadrato^{3\cdot 2}\cdot\formaTriangolo^{4\cdot 2}$\par\vspace{1pt}
+        $=4\,\formaQuadrato^{6}\formaTriangolo^{8}$}
        {Si eleva il coefficiente alla potenza (segno $-$ con esponente
         dispari resta $-$, con pari diventa $+$). Per le lettere: si
         \textbf{moltiplicano gli esponenti} per l'esponente esterno.}
