@@ -26,6 +26,10 @@ schede/
 │   ├── Makefile          ← make monomi.pdf
 │   ├── monomi.tex        ← «I Monomi: Schema Visivo» (le quattro operazioni, regola ed esempio)
 │   └── monomi.pdf        ← compilata, pubblicata su /schede/monomi/monomi.pdf
+├── disequazioni/
+│   ├── Makefile          ← make disequazioni.pdf
+│   ├── disequazioni.tex  ← «Disequazioni di 1° grado» (i passaggi, la regola del segno, i casi particolari)
+│   └── disequazioni.pdf  ← compilata, pubblicata su /schede/disequazioni/disequazioni.pdf
 ├── prova-palette.sh      ← la prova che il blu si cambia in un punto solo (tutte le schede)
 └── README.md             ← questo file
 ```
@@ -36,6 +40,7 @@ schede/
 |---|---|---|
 | `polinomi/polinomi.pdf` | **I Polinomi: Schema Visivo** — le operazioni con i polinomi (somma, sottrazione, monomio per polinomio, polinomio per polinomio) e i prodotti notevoli (quadrato e cubo di binomio, differenza di quadrati, quadrato di trinomio), con le **frecce curve** che mostrano quale termine moltiplica quale | 1 |
 | `monomi/monomi.pdf` | **I Monomi: Schema Visivo** — le quattro operazioni con la regola accanto all'esempio: somma algebrica (solo monomi simili), moltiplicazione (coefficienti e segni, esponenti sommati), divisione (coefficienti divisi, esponenti sottratti), potenza di monomio (coefficiente alla potenza, esponenti moltiplicati). Nessuna forma colorata: le sue formule sono lettere | 1 |
+| `disequazioni/disequazioni.pdf` | **Come risolvere una disequazione di 1° grado** — la scheda **procedurale**: i quattro passaggi (togli parentesi e denominatori, sposta i termini, somma i termini simili, trova la x), la regola del segno con due esempi (coefficiente positivo: il verso resta; negativo: gira), la tabella dei casi particolari (frase vera ⇒ sempre verificata, frase falsa ⇒ impossibile). **Niente forme**: qui le formule sono `x` e numeri | 1 |
 | `radicali/radicali.pdf` | **I Radicali: la Scheda Unica** — campo di esistenza (indice pari, dispari, più radici pari), operazioni (somma e sottrazione, prodotto, divisione, potenza di radice, radice di radice) e semplificazione (la proprietà invariantiva, portar fuori, portar dentro) | 1 |
 | `potenze/potenze.pdf` | **Le Potenze: Schema Visivo** — operazioni con la stessa base (prodotto, quoziente, potenza di potenza) e stesso esponente con i casi particolari (prodotto e quoziente con lo stesso esponente, esponente zero, uno, negativo), ogni proprietà col suo esempio numerico accanto | 1 |
 
@@ -178,6 +183,18 @@ nessuna forma. Una forma che non porta un significato non si disegna: il
 colore dice *quale* base, e se le basi sono già nominate dalla lettera un
 quadrato blu al posto di `a` confonderebbe invece di chiarire.
 
+**La scheda procedurale (3/12/2026), un caso a parte.** Le disequazioni di
+primo grado non sono un oggetto da riconoscere ma una sequenza di istruzioni,
+e l'operatore è stato esplicito: «questa non è da fare con uno schema visuale
+perché questi qua sono solo i passaggi per risolvere una disequazione di primo
+grado». Lì la `x` e i numeri si scrivono come si scrivono, e le forme non
+compaiono — nemmeno la legenda. Lo stile della casa resta (testata, sezioni
+numerate, tabella a tre colonne, piede, una pagina A4); cambia il linguaggio
+visivo. Conseguenza per chi scrive le prove: `tests/test_schede_disequazioni.py`
+misura **l'opposto** delle altre — la `x` deve esserci e i `\forma*` no. Una
+prova copiata dalle altre nascerebbe rossa per costruzione e, peggio,
+certificherebbe una scheda che nessuno ha chiesto.
+
 ## 6. Cosa finisce sul sito (`teaching.tazlab.net/schede/…`)
 
 Le schede pubblicate si leggono e si scaricano da **`teaching.tazlab.net`**, sezione
@@ -197,6 +214,11 @@ Le schede pubblicate si leggono e si scaricano da **`teaching.tazlab.net`**, sez
    ```
 
    La pagina le elenca tutte in ordine di `order`; le prossime compaiono da sole.
+   Una voce **può** portare anche l'impronta della versione pubblicata,
+   `"sha256": "…"` e `"bytes": 126209` (le disequazioni la portano): è una
+   dichiarazione, non la sorgente del dato — il sito ricalcola sempre lo sha256
+   dai byte che serve — e `tests/test_schede_disequazioni.py` controlla che dica
+   il vero, così una ricompilazione senza aggiornare il manifest si vede subito.
 3. **La pagina dice quale versione è**, perché il nome non può dirlo: `aggiornata al
    2026-11-26, da c72747d` (data e commit dell'ultima modifica al PDF) e lo **sha256**
    del file. Il numero viene da `schede/versions.json`, scritto a ogni build da

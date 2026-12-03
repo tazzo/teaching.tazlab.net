@@ -23,6 +23,14 @@
       "title": "I Monomi: Schema Visivo",
       "subtitle": "Le quattro operazioni, regola ed esempio — una pagina",
       "order": 40
+    },
+    {
+      "file": "disequazioni/disequazioni.pdf",
+      "title": "Come risolvere una disequazione di 1° grado",
+      "subtitle": "I quattro passaggi, la regola del segno con due esempi, i casi particolari — una pagina",
+      "order": 50,
+      "sha256": "ef706d453b10fdb48a959882e369340f2deae1e4ae251d76705e1695e43c5a5a",
+      "bytes": 126209
     }
   ]
 }
