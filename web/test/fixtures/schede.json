@@ -51,6 +51,19 @@
       "updated": "2026-11-30",
       "commit": "07a03bf",
       "versionSource": "versions"
+    },
+    {
+      "id": "disequazioni/disequazioni",
+      "file": "disequazioni/disequazioni.pdf",
+      "url": "/schede/disequazioni/disequazioni.pdf",
+      "title": "Come risolvere una disequazione di 1° grado",
+      "subtitle": "I quattro passaggi, la regola del segno con due esempi, i casi particolari — una pagina",
+      "order": 50,
+      "sha256": "ef706d453b10fdb48a959882e369340f2deae1e4ae251d76705e1695e43c5a5a",
+      "bytes": 126209,
+      "updated": "2026-12-03",
+      "commit": "b5685dc",
+      "versionSource": "versions"
     }
   ]
 }
