@@ -364,7 +364,46 @@ function renderPage(macro, sub, page) {
 }
 
 // ---------------------------------------------------------------------- shell
+function setTopnavOpen(open) {
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("topnav");
+  toggle?.setAttribute("aria-expanded", String(open));
+  if (nav) {
+    const phone = window.matchMedia?.("(max-width: 44rem)")?.matches ?? false;
+    nav.hidden = phone && !open;
+  }
+}
+
+function initTopnav() {
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("topnav");
+  if (!toggle || !nav) return;
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const close = () => {
+    if (isOpen()) setTopnavOpen(false);
+  };
+  const syncViewport = () => setTopnavOpen(false);
+  syncViewport();
+  const phone = window.matchMedia?.("(max-width: 44rem)");
+  if (phone?.addEventListener) phone.addEventListener("change", syncViewport);
+  else phone?.addListener?.(syncViewport);
+  toggle.addEventListener("click", () => setTopnavOpen(!isOpen()));
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest?.("a")) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    close();
+    toggle.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!isOpen() || toggle.closest(".site-header")?.contains(event.target)) return;
+    close();
+  });
+}
+
 function renderTopnav(currentMacro) {
+  setTopnavOpen(false);
   const nav = document.getElementById("topnav");
   if (!nav) return;
   nav.replaceChildren(
@@ -404,6 +443,7 @@ function render() {
 }
 
 async function main() {
+  initTopnav();
   strings = await (await fetch("/api/i18n")).json();
   document.title = t("ui.title");
   // write the label into the anchor, not over it: the title is the way back home
