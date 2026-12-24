@@ -1,13 +1,14 @@
-"""Comparatives and superlatives exercise generator (English, A2/B1).
+"""Comparatives and superlatives exercise (English, A2/B1).
 
-Each card is one simple sentence with a gap. The gap is filled by choosing one of four
-words in a pop-up; the pop-up keeps the options off the page until the student taps the
-gap. Difficult words inside the sentence carry an Italian meaning and a pronunciation
-button, while everyday words are left plain so the student reads them from context.
+The page is one fixed worksheet of twenty simple sentences, always the same twenty in
+the same order. Each sentence has one gap filled by choosing among four options shown
+in a pop-up; difficult words in the sentence carry an Italian meaning and a
+pronunciation button, while everyday words stay plain.
 
-The ten-card pool covers the whole page the operator asked for: short adjectives
-(-er/-est), consonant doubling, -y -> -ier/-iest, long adjectives (more/most),
-irregular good/bad/far, and both comparison structures (than, the ... in/of).
+The twenty cards cover the whole page the operator asked for: short adjectives
+(-er/-est), consonant doubling, -y -> -ier/-iest, adjectives ending in -e, long
+adjectives (more/most), irregular good/bad/far, and both comparison structures (than,
+the ... in/of). Nothing is shuffled or seeded: reloading gives the same worksheet.
 """
 
 from __future__ import annotations
@@ -35,23 +36,24 @@ QUESTIONS: tuple[QuestionSpec, ...] = (
         options=("bigger", "more big", "biggest", "big"),
         correct="bigger",
         explanation=(
-            "«big» è un aggettivo breve di una sillaba che finisce in consonante-vocale-consonante: "
+            "«big» è un aggettivo breve che finisce in consonante-vocale-consonante: "
             "si raddoppia la consonante finale e si aggiunge -er → bigger. «than» introduce il comparativo."
         ),
         glossary=(("schoolbag", "zaino"), ("yours", "il tuo")),
     ),
     QuestionSpec(
         sentence=f"Mount Everest is the {BLANK} mountain in the world.",
-        options=("highest", "higher", "most high", "high"),
+        options=("higher", "most high", "highest", "high"),
         correct="highest",
         explanation=(
             "«high» è un aggettivo breve: al superlativo si aggiunge -est → the highest. "
             "La struttura «the ... in the world» indica il gruppo di confronto."
         ),
+        glossary=(("mountain", "montagna"), ("world", "mondo")),
     ),
     QuestionSpec(
         sentence=f"English is {BLANK} than maths for me.",
-        options=("easier", "more easy", "easiest", "easy"),
+        options=("easy", "easier", "easiest", "more easy"),
         correct="easier",
         explanation=(
             "«easy» finisce in consonante + y: la y diventa i e si aggiunge -er → easier. "
@@ -61,16 +63,17 @@ QUESTIONS: tuple[QuestionSpec, ...] = (
     ),
     QuestionSpec(
         sentence=f"Lia is the {BLANK} girl in the class.",
-        options=("happiest", "more happy", "happier", "happy"),
+        options=("happier", "happy", "more happy", "happiest"),
         correct="happiest",
         explanation=(
             "«happy» è un aggettivo che finisce in consonante + y: al superlativo la y diventa i "
             "e si aggiunge -est → the happiest. «the ... in the class» indica il gruppo di confronto."
         ),
+        glossary=(("class", "classe"),),
     ),
     QuestionSpec(
         sentence=f"This book is {BLANK} than that magazine.",
-        options=("more interesting", "interestinger", "most interesting", "interesting"),
+        options=("more interesting", "most interesting", "interestinger", "interesting"),
         correct="more interesting",
         explanation=(
             "«interesting» è un aggettivo lungo (tre sillabe): il comparativo si forma con "
@@ -80,7 +83,7 @@ QUESTIONS: tuple[QuestionSpec, ...] = (
     ),
     QuestionSpec(
         sentence=f"This is the {BLANK} match of the season.",
-        options=("most exciting", "more exciting", "excitingest", "exciting"),
+        options=("more exciting", "exciting", "most exciting", "excitingest"),
         correct="most exciting",
         explanation=(
             "«exciting» è un aggettivo lungo: il superlativo si forma con "
@@ -90,7 +93,7 @@ QUESTIONS: tuple[QuestionSpec, ...] = (
     ),
     QuestionSpec(
         sentence=f"This is the {BLANK} cake in the bakery.",
-        options=("best", "better", "most good", "goodest"),
+        options=("goodest", "best", "better", "most good"),
         correct="best",
         explanation=(
             "«good» è irregolare: good → better (comparativo) → the best (superlativo). "
@@ -99,17 +102,18 @@ QUESTIONS: tuple[QuestionSpec, ...] = (
         glossary=(("bakery", "panetteria"),),
     ),
     QuestionSpec(
-        sentence=f"My old phone is {BLANK} than my new one.",
+        sentence=f"My old laptop is {BLANK} than my new one.",
         options=("worse", "worst", "more bad", "badder"),
         correct="worse",
         explanation=(
             "«bad» è irregolare: bad → worse (comparativo) → the worst (superlativo). "
             "Qui serve il comparativo con «than»."
         ),
+        glossary=(("laptop", "portatile"),),
     ),
     QuestionSpec(
         sentence=f"The station is {BLANK} from here than the park.",
-        options=("farther", "farthest", "more far", "farer"),
+        options=("more far", "farer", "farthest", "farther"),
         correct="farther",
         explanation=(
             "«far» è irregolare: far → farther (comparativo) → the farthest (superlativo). "
@@ -119,13 +123,113 @@ QUESTIONS: tuple[QuestionSpec, ...] = (
     ),
     QuestionSpec(
         sentence=f"The museum is the {BLANK} place on the map.",
-        options=("farthest", "farther", "most far", "farer"),
+        options=("farther", "farthest", "most far", "farer"),
         correct="farthest",
         explanation=(
             "«far» è irregolare: far → farther (comparativo) → the farthest (superlativo). "
             "Qui serve il superlativo con «the»."
         ),
         glossary=(("museum", "museo"), ("map", "mappa")),
+    ),
+    QuestionSpec(
+        sentence=f"This restaurant is {BLANK} than the coffee shop near my house.",
+        options=("cheaper", "cheapest", "more cheap", "cheap"),
+        correct="cheaper",
+        explanation=(
+            "«cheap» è un aggettivo breve: il comparativo si forma aggiungendo -er → cheaper. "
+            "«than» introduce il confronto."
+        ),
+        glossary=(("restaurant", "ristorante"), ("house", "casa")),
+    ),
+    QuestionSpec(
+        sentence=f"Yesterday was the {BLANK} day of the month.",
+        options=("hot", "hottest", "hotter", "most hot"),
+        correct="hottest",
+        explanation=(
+            "«hot» è un aggettivo breve che finisce in consonante-vocale-consonante: si raddoppia "
+            "la consonante finale e si aggiunge -est → the hottest. «of the month» indica il gruppo di confronto."
+        ),
+        glossary=(("month", "mese"),),
+    ),
+    QuestionSpec(
+        sentence=f"My cousin is {BLANK} than my brother.",
+        options=("more tall", "tall", "taller", "tallest"),
+        correct="taller",
+        explanation=(
+            "«tall» è un aggettivo breve: il comparativo si forma aggiungendo -er → taller. "
+            "«than» introduce il confronto."
+        ),
+        glossary=(("cousin", "cugino"),),
+    ),
+    QuestionSpec(
+        sentence=f"This is the {BLANK} pizza in the restaurant.",
+        options=("worse", "worst", "more bad", "baddest"),
+        correct="worst",
+        explanation=(
+            "«bad» è irregolare: bad → worse (comparativo) → the worst (superlativo). "
+            "Qui serve il superlativo con «the»."
+        ),
+        glossary=(("restaurant", "ristorante"),),
+    ),
+    QuestionSpec(
+        sentence=f"My new armchair is {BLANK} than the old sofa.",
+        options=("most comfortable", "more comfortable", "comfortabler", "comfortable"),
+        correct="more comfortable",
+        explanation=(
+            "«comfortable» è un aggettivo lungo: il comparativo si forma con "
+            "more + aggettivo → more comfortable. «than» introduce il confronto."
+        ),
+        glossary=(("armchair", "poltrona"), ("sofa", "divano")),
+    ),
+    QuestionSpec(
+        sentence=f"This is the {BLANK} book in the library.",
+        options=("expensive", "more expensive", "most expensive", "expensivest"),
+        correct="most expensive",
+        explanation=(
+            "«expensive» è un aggettivo lungo: il superlativo si forma con "
+            "the most + aggettivo → the most expensive. «the ... in the library» indica il gruppo di confronto."
+        ),
+        glossary=(("library", "biblioteca"),),
+    ),
+    QuestionSpec(
+        sentence=f"My grandmother is {BLANK} than my grandfather.",
+        options=("youngest", "more young", "young", "younger"),
+        correct="younger",
+        explanation=(
+            "«young» è un aggettivo breve: il comparativo si forma aggiungendo -er → younger. "
+            "«than» introduce il confronto."
+        ),
+        glossary=(("grandmother", "nonna"), ("grandfather", "nonno")),
+    ),
+    QuestionSpec(
+        sentence=f"This is the {BLANK} street in the town.",
+        options=("narrowest", "narrower", "most narrow", "narrow"),
+        correct="narrowest",
+        explanation=(
+            "«narrow» è un aggettivo breve: al superlativo si aggiunge -est → the narrowest. "
+            "«the ... in the town» indica il gruppo di confronto."
+        ),
+        glossary=(("street", "strada"), ("town", "città")),
+    ),
+    QuestionSpec(
+        sentence=f"The blue jacket is {BLANK} than the red one.",
+        options=("nicest", "more nice", "nicer", "nice"),
+        correct="nicer",
+        explanation=(
+            "«nice» è un aggettivo breve che finisce in -e: al comparativo si aggiunge solo -r → nicer. "
+            "«than» introduce il confronto."
+        ),
+        glossary=(("jacket", "giacca"),),
+    ),
+    QuestionSpec(
+        sentence=f"This is the {BLANK} beach in our region.",
+        options=("beautiful", "beautifulest", "more beautiful", "most beautiful"),
+        correct="most beautiful",
+        explanation=(
+            "«beautiful» è un aggettivo lungo: il superlativo si forma con "
+            "the most + aggettivo → the most beautiful. «the ... in our region» indica il gruppo di confronto."
+        ),
+        glossary=(("beach", "spiaggia"), ("region", "regione")),
     ),
 )
 
@@ -145,16 +249,12 @@ class ComparativesSuperlativesTopic:
         index: int,
         options: dict | None = None,
     ) -> Item:
+        # A fixed worksheet: index picks the sentence, and options stay in their authored
+        # order. Neither seed nor rng changes what the student reads.
         spec = QUESTIONS[index % len(QUESTIONS)]
 
-        # Shuffle the four options deterministically, as the other grammar pages do, so
-        # the right answer is not always first and the same seed renders the same card.
-        opt_rng = random.Random(f"{spec.sentence}:{index}")
-        shuffled = list(spec.options)
-        opt_rng.shuffle(shuffled)
-
         payload = {
-            "options": shuffled,
+            "options": list(spec.options),
             "correct": [spec.correct],
             "explanation": [spec.explanation],
             "glossary_word": [word for word, _ in spec.glossary],

@@ -161,14 +161,15 @@ PAGES: tuple[Page, ...] = (
          CLASSIFICATION_CHOICE, "english.grammar.present_perfect_simple_continuous", "medium",
          "page.english.present_perfect_simple_continuous", 30, count=20),
     # The exercises documented first for Francesco (15 anni, seconda liceo artistico):
-    # ten simple sentences on comparatives and superlatives, one rule per sentence. The
-    # four options stay hidden until the gap is tapped, difficult words open an Italian
-    # meaning with pronunciation, and one final check scores the batch and explains every
-    # answer. Its own kind because the interaction is neither a visible multiple choice
-    # nor a typed completion.
+    # twenty fixed simple sentences on comparatives and superlatives, one rule per
+    # sentence, always the same twenty in the same order. Multiple-choice options stay
+    # hidden until the gap is tapped, difficult words open an Italian meaning with
+    # pronunciation, and one final check scores the batch and explains every answer.
+    # Its own kind because the interaction is neither a visible multiple choice nor a
+    # typed completion.
     Page("english-comparatives-superlatives", "english", "grammatica", POPUP_GAP,
          "english.grammar.comparatives_superlatives", "easy",
-         "page.english.comparatives_superlatives", 40, count=10,
+         "page.english.comparatives_superlatives", 40, count=20,
          intro_key="intro.english.comparatives_superlatives"),
     # --- Tedesco / Einheit 1 «Du und ich» ------------------------------------
     # The operator's section for Emma (prima media), built on the book's index: four

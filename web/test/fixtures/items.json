@@ -3179,7 +3179,7 @@
     }
   },
   "popup_gap": {
-    "url": "/api/generate?topic=english.grammar.comparatives_superlatives&difficulty=easy&seed=1&count=10&figure=full",
+    "url": "/api/generate?topic=english.grammar.comparatives_superlatives&difficulty=easy&seed=1&count=20&figure=full",
     "body": {
       "topic": "english.grammar.comparatives_superlatives",
       "difficulty": "easy",
@@ -3206,7 +3206,7 @@
                 "bigger"
               ],
               "explanation": [
-                "«big» è un aggettivo breve di una sillaba che finisce in consonante-vocale-consonante: si raddoppia la consonante finale e si aggiunge -er → bigger. «than» introduce il comparativo."
+                "«big» è un aggettivo breve che finisce in consonante-vocale-consonante: si raddoppia la consonante finale e si aggiunge -er → bigger. «than» introduce il comparativo."
               ],
               "glossary_word": [
                 "schoolbag",
@@ -3232,10 +3232,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "high",
+                "higher",
                 "most high",
                 "highest",
-                "higher"
+                "high"
               ],
               "correct": [
                 "highest"
@@ -3243,8 +3243,14 @@
               "explanation": [
                 "«high» è un aggettivo breve: al superlativo si aggiunge -est → the highest. La struttura «the ... in the world» indica il gruppo di confronto."
               ],
-              "glossary_word": [],
-              "glossary_meaning": []
+              "glossary_word": [
+                "mountain",
+                "world"
+              ],
+              "glossary_meaning": [
+                "montagna",
+                "mondo"
+              ]
             }
           },
           "figure": null
@@ -3261,10 +3267,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "easiest",
-                "more easy",
                 "easy",
-                "easier"
+                "easier",
+                "easiest",
+                "more easy"
               ],
               "correct": [
                 "easier"
@@ -3295,8 +3301,8 @@
             "payload": {
               "options": [
                 "happier",
-                "more happy",
                 "happy",
+                "more happy",
                 "happiest"
               ],
               "correct": [
@@ -3305,8 +3311,12 @@
               "explanation": [
                 "«happy» è un aggettivo che finisce in consonante + y: al superlativo la y diventa i e si aggiunge -est → the happiest. «the ... in the class» indica il gruppo di confronto."
               ],
-              "glossary_word": [],
-              "glossary_meaning": []
+              "glossary_word": [
+                "class"
+              ],
+              "glossary_meaning": [
+                "classe"
+              ]
             }
           },
           "figure": null
@@ -3323,10 +3333,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "most interesting",
-                "interesting",
                 "more interesting",
-                "interestinger"
+                "most interesting",
+                "interestinger",
+                "interesting"
               ],
               "correct": [
                 "more interesting"
@@ -3356,10 +3366,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "excitingest",
-                "most exciting",
                 "more exciting",
-                "exciting"
+                "exciting",
+                "most exciting",
+                "excitingest"
               ],
               "correct": [
                 "most exciting"
@@ -3391,9 +3401,9 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
+                "goodest",
                 "best",
                 "better",
-                "goodest",
                 "most good"
               ],
               "correct": [
@@ -3415,7 +3425,7 @@
         {
           "index": 7,
           "statement": {
-            "key": "My old phone is [[blank]] than my new one.",
+            "key": "My old laptop is [[blank]] than my new one.",
             "params": {}
           },
           "steps": [],
@@ -3424,10 +3434,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "more bad",
+                "worse",
                 "worst",
-                "badder",
-                "worse"
+                "more bad",
+                "badder"
               ],
               "correct": [
                 "worse"
@@ -3435,8 +3445,12 @@
               "explanation": [
                 "«bad» è irregolare: bad → worse (comparativo) → the worst (superlativo). Qui serve il comparativo con «than»."
               ],
-              "glossary_word": [],
-              "glossary_meaning": []
+              "glossary_word": [
+                "laptop"
+              ],
+              "glossary_meaning": [
+                "portatile"
+              ]
             }
           },
           "figure": null
@@ -3453,10 +3467,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "farther",
-                "farer",
                 "more far",
-                "farthest"
+                "farer",
+                "farthest",
+                "farther"
               ],
               "correct": [
                 "farther"
@@ -3486,10 +3500,10 @@
             "kind": "popup_gap",
             "payload": {
               "options": [
-                "most far",
+                "farther",
                 "farthest",
-                "farer",
-                "farther"
+                "most far",
+                "farer"
               ],
               "correct": [
                 "farthest"
@@ -3504,6 +3518,346 @@
               "glossary_meaning": [
                 "museo",
                 "mappa"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 10,
+          "statement": {
+            "key": "This restaurant is [[blank]] than the coffee shop near my house.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{cheaper}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "cheaper",
+                "cheapest",
+                "more cheap",
+                "cheap"
+              ],
+              "correct": [
+                "cheaper"
+              ],
+              "explanation": [
+                "«cheap» è un aggettivo breve: il comparativo si forma aggiungendo -er → cheaper. «than» introduce il confronto."
+              ],
+              "glossary_word": [
+                "restaurant",
+                "house"
+              ],
+              "glossary_meaning": [
+                "ristorante",
+                "casa"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 11,
+          "statement": {
+            "key": "Yesterday was the [[blank]] day of the month.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{hottest}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "hot",
+                "hottest",
+                "hotter",
+                "most hot"
+              ],
+              "correct": [
+                "hottest"
+              ],
+              "explanation": [
+                "«hot» è un aggettivo breve che finisce in consonante-vocale-consonante: si raddoppia la consonante finale e si aggiunge -est → the hottest. «of the month» indica il gruppo di confronto."
+              ],
+              "glossary_word": [
+                "month"
+              ],
+              "glossary_meaning": [
+                "mese"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 12,
+          "statement": {
+            "key": "My cousin is [[blank]] than my brother.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{taller}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "more tall",
+                "tall",
+                "taller",
+                "tallest"
+              ],
+              "correct": [
+                "taller"
+              ],
+              "explanation": [
+                "«tall» è un aggettivo breve: il comparativo si forma aggiungendo -er → taller. «than» introduce il confronto."
+              ],
+              "glossary_word": [
+                "cousin"
+              ],
+              "glossary_meaning": [
+                "cugino"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 13,
+          "statement": {
+            "key": "This is the [[blank]] pizza in the restaurant.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{worst}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "worse",
+                "worst",
+                "more bad",
+                "baddest"
+              ],
+              "correct": [
+                "worst"
+              ],
+              "explanation": [
+                "«bad» è irregolare: bad → worse (comparativo) → the worst (superlativo). Qui serve il superlativo con «the»."
+              ],
+              "glossary_word": [
+                "restaurant"
+              ],
+              "glossary_meaning": [
+                "ristorante"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 14,
+          "statement": {
+            "key": "My new armchair is [[blank]] than the old sofa.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{more comfortable}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "most comfortable",
+                "more comfortable",
+                "comfortabler",
+                "comfortable"
+              ],
+              "correct": [
+                "more comfortable"
+              ],
+              "explanation": [
+                "«comfortable» è un aggettivo lungo: il comparativo si forma con more + aggettivo → more comfortable. «than» introduce il confronto."
+              ],
+              "glossary_word": [
+                "armchair",
+                "sofa"
+              ],
+              "glossary_meaning": [
+                "poltrona",
+                "divano"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 15,
+          "statement": {
+            "key": "This is the [[blank]] book in the library.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{most expensive}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "expensive",
+                "more expensive",
+                "most expensive",
+                "expensivest"
+              ],
+              "correct": [
+                "most expensive"
+              ],
+              "explanation": [
+                "«expensive» è un aggettivo lungo: il superlativo si forma con the most + aggettivo → the most expensive. «the ... in the library» indica il gruppo di confronto."
+              ],
+              "glossary_word": [
+                "library"
+              ],
+              "glossary_meaning": [
+                "biblioteca"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 16,
+          "statement": {
+            "key": "My grandmother is [[blank]] than my grandfather.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{younger}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "youngest",
+                "more young",
+                "young",
+                "younger"
+              ],
+              "correct": [
+                "younger"
+              ],
+              "explanation": [
+                "«young» è un aggettivo breve: il comparativo si forma aggiungendo -er → younger. «than» introduce il confronto."
+              ],
+              "glossary_word": [
+                "grandmother",
+                "grandfather"
+              ],
+              "glossary_meaning": [
+                "nonna",
+                "nonno"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 17,
+          "statement": {
+            "key": "This is the [[blank]] street in the town.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{narrowest}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "narrowest",
+                "narrower",
+                "most narrow",
+                "narrow"
+              ],
+              "correct": [
+                "narrowest"
+              ],
+              "explanation": [
+                "«narrow» è un aggettivo breve: al superlativo si aggiunge -est → the narrowest. «the ... in the town» indica il gruppo di confronto."
+              ],
+              "glossary_word": [
+                "street",
+                "town"
+              ],
+              "glossary_meaning": [
+                "strada",
+                "città"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 18,
+          "statement": {
+            "key": "The blue jacket is [[blank]] than the red one.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{nicer}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "nicest",
+                "more nice",
+                "nicer",
+                "nice"
+              ],
+              "correct": [
+                "nicer"
+              ],
+              "explanation": [
+                "«nice» è un aggettivo breve che finisce in -e: al comparativo si aggiunge solo -r → nicer. «than» introduce il confronto."
+              ],
+              "glossary_word": [
+                "jacket"
+              ],
+              "glossary_meaning": [
+                "giacca"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 19,
+          "statement": {
+            "key": "This is the [[blank]] beach in our region.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{most beautiful}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "beautiful",
+                "beautifulest",
+                "more beautiful",
+                "most beautiful"
+              ],
+              "correct": [
+                "most beautiful"
+              ],
+              "explanation": [
+                "«beautiful» è un aggettivo lungo: il superlativo si forma con the most + aggettivo → the most beautiful. «the ... in our region» indica il gruppo di confronto."
+              ],
+              "glossary_word": [
+                "beach",
+                "region"
+              ],
+              "glossary_meaning": [
+                "spiaggia",
+                "regione"
               ]
             }
           },

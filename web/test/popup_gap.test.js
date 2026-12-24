@@ -4,7 +4,7 @@
 // batch and only then shows the explanation of every sentence.
 //
 // The fixtures are pinned against the API by `tests/test_web_fixture.py`, so these tests
-// render the real ten-card batch and not a hand-written imitation of it.
+// render the real twenty-card batch and not a hand-written imitation of it.
 
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -47,7 +47,7 @@ const BATCH = items.popup_gap.body.items;
 
 const openPage = async () => {
   await goTo(HREF);
-  await vi.waitFor(() => expect(view().querySelectorAll("article.card")).toHaveLength(10));
+  await vi.waitFor(() => expect(view().querySelectorAll("article.card")).toHaveLength(20));
   return [...view().querySelectorAll("article.card")];
 };
 
@@ -100,16 +100,16 @@ afterEach(() => {
 });
 
 describe("the page is the catalogue's, and loads its own batch", () => {
-  test("the catalogue serves the popup_gap page with ten cards", () => {
+  test("the catalogue serves the popup_gap page with twenty cards", () => {
     expect(PAGE.kind).toBe("popup_gap");
-    expect(PAGE.count).toBe(10);
+    expect(PAGE.count).toBe(20);
     expect(PAGE.topic).toBe("english.grammar.comparatives_superlatives");
-    expect(BATCH).toHaveLength(10);
+    expect(BATCH).toHaveLength(20);
   });
 
-  test("opens on the ten cards without a form, with the seed and count app.js uses", async () => {
+  test("opens on the twenty cards without a form, with the seed and count app.js uses", async () => {
     const cards = await openPage();
-    expect(cards).toHaveLength(10);
+    expect(cards).toHaveLength(20);
     expect(view().querySelector("form.controls")).toBeNull();
 
     const generate = requested.filter((url) => url.startsWith("/api/generate"));
@@ -117,7 +117,7 @@ describe("the page is the catalogue's, and loads its own batch", () => {
     const url = new URL(generate[0], "https://teaching.tazlab.net");
     expect(url.searchParams.get("topic")).toBe(PAGE.topic);
     expect(url.searchParams.get("seed")).toBe("1");
-    expect(url.searchParams.get("count")).toBe("10");
+    expect(url.searchParams.get("count")).toBe("20");
     expect(url.searchParams.get("figure")).toBe("full");
   });
 
@@ -257,7 +257,7 @@ describe("one final check scores the whole batch", () => {
     });
   });
 
-  test("all right: 10 out of 10 and every reason revealed at once", async () => {
+  test("all right: 20 out of 20 and every reason revealed at once", async () => {
     const cards = await openPage();
     answerAllCorrectly(cards);
     cards.forEach((card) => expect(card.querySelector(".choice-explanation")).toBeNull());
@@ -268,7 +268,7 @@ describe("one final check scores the whole batch", () => {
 
     const status = summary.querySelector(".popup-gap-summary-status");
     expect(status.textContent).toBe(
-      strings["ui.popup_gap_score"].replace("{correct}", "10").replace("{total}", "10")
+      strings["ui.popup_gap_score"].replace("{correct}", "20").replace("{total}", "20")
     );
     expect(status.classList.contains("good")).toBe(true);
     expect(check.disabled).toBe(true);
@@ -285,7 +285,7 @@ describe("one final check scores the whole batch", () => {
     });
   });
 
-  test("one wrong: 9 out of 10, the wrong card says the right word, and the rest keep their reasons", async () => {
+  test("one wrong: 19 out of 20, the wrong card says the right word, and the rest keep their reasons", async () => {
     const cards = await openPage();
     cards.forEach((card, index) => {
       const payload = BATCH[index].answer.payload;
@@ -299,7 +299,7 @@ describe("one final check scores the whole batch", () => {
     summary.querySelector(".popup-gap-check").click();
 
     expect(summary.querySelector(".popup-gap-summary-status").textContent).toBe(
-      strings["ui.popup_gap_score"].replace("{correct}", "9").replace("{total}", "10")
+      strings["ui.popup_gap_score"].replace("{correct}", "19").replace("{total}", "20")
     );
     const first = cards[0];
     expect(first.classList.contains("is-incorrect")).toBe(true);

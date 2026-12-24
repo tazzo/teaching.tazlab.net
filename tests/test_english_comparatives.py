@@ -1,4 +1,4 @@
-"""Tests for the comparatives and superlatives pop-up-gap exercise."""
+"""Tests for the fixed twenty-sentence comparatives and superlatives exercise."""
 
 from __future__ import annotations
 
@@ -31,15 +31,16 @@ def _corrupt(item, **payload_changes):
     return type(item)(**{**item.__dict__, "answer": answer})
 
 
-def test_the_pool_has_ten_well_formed_cards() -> None:
-    assert len(QUESTIONS) == 10
-    assert len({spec.sentence for spec in QUESTIONS}) == 10
+def test_the_pool_has_twenty_well_formed_cards() -> None:
+    assert len(QUESTIONS) == 20
+    assert len({spec.sentence for spec in QUESTIONS}) == 20
     for spec in QUESTIONS:
         assert spec.sentence.count(BLANK) == 1, spec.sentence
         assert len(spec.options) == 4, spec.sentence
         assert len(set(spec.options)) == 4, spec.sentence
         assert spec.correct in spec.options, spec.sentence
         assert spec.explanation.strip(), spec.sentence
+        assert spec.glossary, spec.sentence
         assert any(word in spec.explanation.lower() for word in (
             "aggettivo", "irregolare", "struttura", "comparativo", "superlativo",
         )), spec.sentence
@@ -55,14 +56,17 @@ def test_the_pool_covers_every_rule_the_page_teaches() -> None:
     assert correct == {
         "bigger", "highest", "easier", "happiest", "more interesting",
         "most exciting", "best", "worse", "farther", "farthest",
+        "cheaper", "hottest", "taller", "worst", "more comfortable",
+        "most expensive", "younger", "narrowest", "nicer", "most beautiful",
     }
     sentences = " ".join(spec.sentence for spec in QUESTIONS)
     assert "than" in sentences
     assert "the " in sentences and " in the " in sentences
-    # difficult everyday vocabulary is offered for translation, not the whole text
+    # a few harder everyday words in every sentence are offered for translation
     glossary_words = [word for spec in QUESTIONS for word, _ in spec.glossary]
-    assert len(glossary_words) >= 8
+    assert len(glossary_words) >= 20
     assert "schoolbag" in glossary_words and "bakery" in glossary_words
+    assert "library" in glossary_words and "beach" in glossary_words
 
 
 def test_page_is_served_as_popup_gap() -> None:
@@ -75,7 +79,7 @@ def test_page_is_served_as_popup_gap() -> None:
     assert page.topic == TOPIC.id == "english.grammar.comparatives_superlatives"
     assert TOPIC.id in TOPICS
     assert TOPIC.difficulties == ("easy",)
-    assert page.count == 10
+    assert page.count == 20
     assert page.difficulty == "easy"
 
     strings = load_strings("it")
@@ -100,29 +104,28 @@ def test_page_is_served_as_popup_gap() -> None:
     served = client.get("/api/pages").json()
     served_page = next(p for p in served["pages"] if p["id"] == PAGE_ID)
     assert served_page["kind"] == "popup_gap"
-    assert served_page["count"] == 10
+    assert served_page["count"] == 20
     assert served_page["difficulties"] == ["easy"]
     assert PAGE_ID in {p.id for p in PAGES}
 
 
-def test_api_generates_ten_cards_without_printing_the_answer_in_the_sentence() -> None:
+def test_api_generates_twenty_cards_without_printing_the_answer_in_the_sentence() -> None:
     response = client.get(
-        f"/api/generate?topic={TOPIC.id}&difficulty=easy&seed=12345&count=10"
+        f"/api/generate?topic={TOPIC.id}&difficulty=easy&seed=12345&count=20"
     )
     assert response.status_code == 200, response.text
     body = response.json()
     items = body["items"]
-    assert len(items) == 10
+    assert len(items) == 20
 
     statements = [item["statement"]["key"] for item in items]
     assert statements == [spec.sentence for spec in QUESTIONS]
-    assert len(set(statements)) == 10
+    assert len(set(statements)) == 20
     positions = []
     for item, spec in zip(items, QUESTIONS):
         assert item["answer"]["kind"] == "popup_gap"
         payload = item["answer"]["payload"]
-        assert len(payload["options"]) == 4
-        assert len(set(payload["options"])) == 4
+        assert payload["options"] == list(spec.options)
         assert payload["correct"] == [spec.correct]
         positions.append(payload["options"].index(spec.correct))
         assert payload["glossary_word"] == [word for word, _ in spec.glossary]
@@ -130,8 +133,18 @@ def test_api_generates_ten_cards_without_printing_the_answer_in_the_sentence() -
         # the sentence carries only the blank, never the solution
         assert BLANK in item["statement"]["key"]
         assert spec.correct not in item["statement"]["key"]
-    # deterministic shuffle, but not a page where the right word is always first
-    assert len(set(positions)) >= 3
+    # fixed worksheet: the right word appears in every position across the batch
+    assert set(positions) == {0, 1, 2, 3}
+
+
+def test_the_worksheet_does_not_depend_on_the_seed() -> None:
+    first = client.get(
+        f"/api/generate?topic={TOPIC.id}&difficulty=easy&seed=1&count=20"
+    ).json()
+    second = client.get(
+        f"/api/generate?topic={TOPIC.id}&difficulty=easy&seed=99999&count=20"
+    ).json()
+    assert first["items"] == second["items"]
 
 
 def test_verify_rejects_a_corrupted_card() -> None:
