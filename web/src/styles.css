@@ -637,6 +637,164 @@ a { color: var(--accent); text-underline-offset: 2px; }
   line-height: 1.5;
 }
 
+/* --- 6.2b popup gap exercise --------------------------------------------- */
+/* The gap is a button in the sentence, so the student never types; its word opens in a
+   small dialog with the four candidates. Difficult words carry a dashed underline and
+   open their Italian meaning. */
+.popup-gap-card { position: relative; }
+.popup-gap-sentence {
+  line-height: 2.05;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.gap-button {
+  display: inline-block;
+  min-width: 4.6rem;
+  margin: 0 0.12rem;
+  padding: 0.05rem 0.45rem;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+.gap-button:hover:not(:disabled) { background: #dbe8fe; }
+.gap-button.filled { background: var(--surface); }
+.gap-button:disabled { cursor: default; opacity: 1; }
+.popup-gap-card.is-correct .gap-button {
+  border-bottom-color: var(--success);
+  background: #f0fdf4;
+  color: var(--success);
+}
+.popup-gap-card.is-incorrect .gap-button {
+  border-bottom-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.word-button {
+  display: inline;
+  margin: 0;
+  padding: 0 0.04rem;
+  border: 0;
+  border-bottom: 1px dashed var(--accent);
+  border-radius: 0.2rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.word-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+.popup-gap-feedback { margin-top: var(--space-3); }
+.popup-gap-feedback.choice-status.good,
+.popup-gap-feedback.choice-status.bad {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+.popup-gap-feedback .choice-explanation { margin-top: var(--space-2); }
+
+.word-popup {
+  position: fixed;
+  z-index: 50;
+  width: min(18rem, calc(100vw - 1.5rem));
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.word-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.word-popup-title {
+  color: var(--muted);
+  font-size: var(--size-sm);
+}
+.word-popup-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.word-popup-close:hover { background: var(--surface-sunken); color: var(--ink); }
+.word-popup-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+.gap-option {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.gap-option:hover { border-color: var(--accent); background: var(--accent-soft); }
+.gap-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+.word-popup-word {
+  margin: 0 0 var(--space-1);
+  color: var(--ink);
+  font-size: var(--size-md);
+  font-weight: 700;
+}
+.word-popup-meaning {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.word-popup-listen { font-size: var(--size-sm); }
+.popup-gap-summary {
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.popup-gap-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--size-sm);
+}
+.popup-gap-summary .page-actions { margin: var(--space-3) 0 0; }
+.popup-gap-summary-status {
+  margin: var(--space-3) 0 0;
+  color: var(--ink);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+.popup-gap-summary-status.good { color: var(--success); }
+.popup-gap-summary-status.bad { color: var(--danger); }
+
 /* --- 6.3 the page's intro, and the completion ---------------------------- */
 /* The intro is the page's short explanation (three to six lines, Italian, with German
    examples): a quiet panel above the cards, its line breaks kept because they are the

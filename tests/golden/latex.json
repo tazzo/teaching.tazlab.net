@@ -1,4 +1,7 @@
 {
+  "english.grammar.comparatives_superlatives|easy": [
+    "\\textbf{bigger}"
+  ],
   "english.grammar.present_perfect_medium|medium": [
     "\\text{Il libro non è finito ('I'm on the last chapter'): la lettura è un'attività ancora aperta.}",
     "\\text{Il Present Perfect Continuous presenta un'attività iniziata nel passato e non ancora conclusa, con l'accento sul suo svolgersi.}",

@@ -12,6 +12,9 @@
                 completion_choice  a sentence with a gap: the missing word is typed in, or
                                    chosen among four — the card itself says which, so one
                                    page can hold both and the reason comes after the answer
+                popup_gap      fill-in-the-blank where tapping the gap opens a four-word
+                               pop-up, and tapping a difficult word opens its Italian
+                               meaning with a pronunciation button
                 schede_list    not an exercise at all: the sheets to read and print, each
                                behind a stable address, with the version it is
 
@@ -43,13 +46,17 @@ CLASSIFICATION_CHOICE = "classification_choice"
 # control under it, and the reason once the answer is given — and because a girl of ten
 # should not meet a different page for every way a word can be asked.
 COMPLETION_CHOICE = "completion_choice"
+# A sentence with a gap; the student taps the gap and chooses among four words in a
+# pop-up. Difficult words in the sentence open a translation/pronunciation pop-up, and
+# one final check scores the whole batch and reveals the reason for every sentence.
+POPUP_GAP = "popup_gap"
 # The one page that is not generated: it lists the sheets (`app/schede.py`) and offers
 # the PDFs. It is a page and not a separate mini-site because the operator reaches it from
 # the same menu as everything else, and because a page whose content is a folder must be
 # rebuilt on every push like the rest.
 SCHEDE_LIST = "schede_list"
 KINDS = (PROBLEM, GRAPH_READING, GRAPH_FILLING, MULTIPLE_CHOICE, CLASSIFICATION_CHOICE,
-         COMPLETION_CHOICE, SCHEDE_LIST)
+         COMPLETION_CHOICE, POPUP_GAP, SCHEDE_LIST)
 
 
 @dataclass(frozen=True)
@@ -153,6 +160,16 @@ PAGES: tuple[Page, ...] = (
     Page("english-present-perfect-simple-continuous", "english", "grammatica",
          CLASSIFICATION_CHOICE, "english.grammar.present_perfect_simple_continuous", "medium",
          "page.english.present_perfect_simple_continuous", 30, count=20),
+    # The exercises documented first for Francesco (15 anni, seconda liceo artistico):
+    # ten simple sentences on comparatives and superlatives, one rule per sentence. The
+    # four options stay hidden until the gap is tapped, difficult words open an Italian
+    # meaning with pronunciation, and one final check scores the batch and explains every
+    # answer. Its own kind because the interaction is neither a visible multiple choice
+    # nor a typed completion.
+    Page("english-comparatives-superlatives", "english", "grammatica", POPUP_GAP,
+         "english.grammar.comparatives_superlatives", "easy",
+         "page.english.comparatives_superlatives", 40, count=10,
+         intro_key="intro.english.comparatives_superlatives"),
     # --- Tedesco / Einheit 1 «Du und ich» ------------------------------------
     # The operator's section for Emma (prima media), built on the book's index: four
     # topics, five pages. 1B is the one topic with two pages because the book gives it two

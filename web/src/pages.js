@@ -754,6 +754,245 @@ export function renderCompletionChoicePage(item, index, context) {
 }
 
 /**
+ * kind: popup_gap — tap the gap, choose one of four words, and only then see the word in
+ * the sentence. Difficult words in the sentence open their Italian meaning and a
+ * pronunciation button; everyday words stay plain. One final check scores the batch and
+ * reveals the explanation for every sentence, so nothing gives the answer away before
+ * the student has tried.
+ */
+function speakEnglish(text) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)
+    || typeof SpeechSynthesisUtterance === "undefined") return;
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-GB";
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+  } catch {
+    // no speech engine here (or the browser refused it): the button stays harmless
+  }
+}
+
+let activePopup = null;
+let activePopupTrigger = null;
+let popupDismissInstalled = false;
+
+function closeWordPopup() {
+  activePopup?.remove();
+  activePopup = null;
+  activePopupTrigger = null;
+}
+
+function installPopupDismiss() {
+  if (popupDismissInstalled) return;
+  popupDismissInstalled = true;
+  document.addEventListener("click", (event) => {
+    if (!activePopup) return;
+    if (activePopup.contains(event.target)) return;
+    if (activePopupTrigger?.contains(event.target)) return;
+    closeWordPopup();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeWordPopup();
+  });
+}
+
+/** Open one pop-up beside the trigger; `buildBody` returns the node shown under the title. */
+function openWordPopup(trigger, title, buildBody) {
+  closeWordPopup();
+  installPopupDismiss();
+
+  const popup = el("div", "word-popup");
+  popup.setAttribute("role", "dialog");
+  popup.setAttribute("aria-label", title);
+
+  const header = el("div", "word-popup-header");
+  header.append(el("strong", "word-popup-title", title));
+  const close = el("button", "word-popup-close", "\u00d7");
+  close.type = "button";
+  close.setAttribute("aria-label", "Chiudi");
+  close.addEventListener("click", () => closeWordPopup());
+  header.append(close);
+  popup.append(header, buildBody());
+
+  document.body.append(popup);
+  activePopup = popup;
+  activePopupTrigger = trigger;
+
+  // Keep the panel inside the viewport; clamped so a gap near the edge still opens fully.
+  const rect = trigger.getBoundingClientRect();
+  const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 768;
+  const width = popup.offsetWidth || 288;
+  const height = popup.offsetHeight || 220;
+  let left = rect.left;
+  if (left + width > vw - 8) left = Math.max(8, vw - width - 8);
+  let top = rect.bottom + 6;
+  if (top + height > vh - 8) top = Math.max(8, rect.top - height - 6);
+  popup.style.left = `${Math.max(8, left)}px`;
+  popup.style.top = `${Math.max(8, top)}px`;
+
+  popup.querySelector("button")?.focus?.();
+  return popup;
+}
+
+export function renderPopupGapPage(item, index, context) {
+  const { strings } = context;
+  const t = translate(strings);
+  const payload = item.answer?.payload ?? {};
+  const options = payload.options ?? [];
+  const correctAnswer = payload.correct?.[0] ?? "";
+  const explanation = payload.explanation?.[0] ?? "";
+  const glossary = new Map();
+  (payload.glossary_word ?? []).forEach((word, i) => {
+    const meaning = payload.glossary_meaning?.[i];
+    if (word && meaning) glossary.set(word.toLowerCase(), meaning);
+  });
+
+  const card = el("article", "card popup-gap-card");
+  card.dataset.checked = "false";
+  const { header, statement } = cardHeader(item, index);
+  statement.classList.add("popup-gap-sentence");
+
+  let selectedAnswer = null;
+  let checked = false;
+  let gapButton = null;
+
+  const raw = t(item.statement.key, item.statement.key);
+  const tokens = raw.split(/(\[\[blank\]\]|[A-Za-z]+(?:['\u2019][A-Za-z]+)?)/g).filter(Boolean);
+  tokens.forEach((token) => {
+    if (token === "[[blank]]") {
+      const gap = el("button", "gap-button", "______");
+      gap.type = "button";
+      gap.setAttribute("aria-haspopup", "dialog");
+      gap.setAttribute("aria-label", t("ui.popup_gap_gap_label", "Scegli la parola per lo spazio")
+        .replace("{n}", String(index + 1)));
+      gap.addEventListener("click", () => {
+        if (checked) return;
+        const list = el("div", "word-popup-options");
+        options.forEach((optText) => {
+          const opt = el("button", "gap-option", optText);
+          opt.type = "button";
+          if (optText === selectedAnswer) opt.classList.add("selected");
+          opt.addEventListener("click", () => {
+            if (checked) return;
+            selectedAnswer = optText;
+            gap.textContent = optText;
+            gap.classList.add("filled");
+            card.dataset.answered = "true";
+            closeWordPopup();
+            gap.focus?.();
+          });
+          list.append(opt);
+        });
+        openWordPopup(gap, t("ui.popup_gap_choose", "Scegli la parola giusta"), () => list);
+      });
+      gapButton = gap;
+      statement.append(gap);
+      return;
+    }
+    if (/^[A-Za-z]+(?:['\u2019][A-Za-z]+)?$/.test(token) && glossary.has(token.toLowerCase())) {
+      const meaning = glossary.get(token.toLowerCase());
+      const word = el("button", "word-button", token);
+      word.type = "button";
+      word.setAttribute("aria-haspopup", "dialog");
+      word.setAttribute("aria-label", `${token} \u2014 ${t("ui.popup_gap_translation", "Traduzione")}`);
+      word.addEventListener("click", () => {
+        const body = el("div", "word-popup-body");
+        body.append(el("p", "word-popup-word", token));
+        body.append(el("p", "word-popup-meaning", meaning));
+        const listen = el("button", "btn btn-quiet word-popup-listen",
+          t("ui.popup_gap_listen", "Ascolta la pronuncia"));
+        listen.type = "button";
+        listen.addEventListener("click", () => speakEnglish(token));
+        body.append(listen);
+        openWordPopup(word, t("ui.popup_gap_translation", "Traduzione"), () => body);
+      });
+      statement.append(word);
+      return;
+    }
+    statement.append(document.createTextNode(token));
+  });
+
+  header.append(statement);
+  card.append(header);
+
+  card.popupGapIsAnswered = () => Boolean(selectedAnswer);
+  card.popupGapGapButton = () => gapButton;
+  card.popupGapCheck = () => {
+    if (checked) return { isCorrect: selectedAnswer === correctAnswer };
+    checked = true;
+    card.dataset.checked = "true";
+    if (gapButton) gapButton.disabled = true;
+    const isCorrect = selectedAnswer === correctAnswer;
+    card.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+
+    const feedback = el("div", `choice-status popup-gap-feedback ${isCorrect ? "good" : "bad"}`);
+    feedback.setAttribute("role", "status");
+    feedback.append(el("strong", "status-badge",
+      isCorrect
+        ? `\u2713 ${t("ui.popup_gap_correct", "Giusto!")}`
+        : `\u2717 ${t("ui.popup_gap_wrong", "Non \u00e8 giusto.")}`));
+    if (!isCorrect) {
+      feedback.append(el("p", "choice-hint",
+        t("ui.popup_gap_answer", "Risposta corretta: {answer}")
+          .replace("{answer}", correctAnswer)));
+    }
+    if (explanation) feedback.append(el("p", "choice-explanation", explanation));
+    card.append(feedback);
+    return { isCorrect };
+  };
+
+  return card;
+}
+
+/** The one final check at the bottom of the page: score and the why of every sentence. */
+export function renderPopupGapSummary(cards, context) {
+  const { strings } = context;
+  const t = translate(strings);
+  const wrap = el("section", "popup-gap-summary");
+  const hint = el("p", "popup-gap-hint",
+    t("ui.popup_gap_hint", "Tocca lo spazio vuoto e scegli una parola."));
+  const actions = el("div", "page-actions");
+  const checkBtn = el("button", "btn btn-primary popup-gap-check",
+    t("ui.popup_gap_check", "Verifica tutte"));
+  checkBtn.type = "button";
+  actions.append(checkBtn);
+  const status = el("p", "popup-gap-summary-status");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  wrap.append(hint, actions, status);
+
+  checkBtn.addEventListener("click", () => {
+    closeWordPopup();
+    const unanswered = cards.find((card) => typeof card.popupGapIsAnswered === "function"
+      && !card.popupGapIsAnswered());
+    if (unanswered) {
+      status.textContent = t("ui.popup_gap_incomplete",
+        "Completa tutti gli spazi prima di verificare.");
+      status.className = "popup-gap-summary-status bad";
+      unanswered.popupGapGapButton?.()?.focus?.();
+      return;
+    }
+
+    let correctCount = 0;
+    cards.forEach((card) => {
+      if (typeof card.popupGapCheck !== "function") return;
+      if (card.popupGapCheck()?.isCorrect) correctCount += 1;
+    });
+    const total = cards.length;
+    status.textContent = t("ui.popup_gap_score", "Punteggio: {correct} su {total}")
+      .replace("{correct}", String(correctCount))
+      .replace("{total}", String(total));
+    status.className = `popup-gap-summary-status${correctCount === total ? " good" : ""}`;
+    checkBtn.disabled = true;
+  });
+
+  return wrap;
+}
+
+/**
  * kind: schede_list — the sheets, each behind its stable address.
  *
  * Not an exercise: nothing is generated and nothing is answered. One row per sheet with
@@ -814,6 +1053,7 @@ const RENDERERS = {
   multiple_choice: renderMultipleChoicePage,
   classification_choice: renderClassificationChoicePage,
   completion_choice: renderCompletionChoicePage,
+  popup_gap: renderPopupGapPage,
 };
 
 

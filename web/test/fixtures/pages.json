@@ -562,6 +562,23 @@
       "defaults": {}
     },
     {
+      "id": "english-comparatives-superlatives",
+      "macro": "english",
+      "sub": "grammatica",
+      "kind": "popup_gap",
+      "topic": "english.grammar.comparatives_superlatives",
+      "difficulty": "easy",
+      "difficulties": [
+        "easy"
+      ],
+      "label_key": "page.english.comparatives_superlatives",
+      "count": 10,
+      "bare_graph": false,
+      "intro_key": "intro.english.comparatives_superlatives",
+      "config": [],
+      "defaults": {}
+    },
+    {
       "id": "tedesco-1a-laender-kommen",
       "macro": "tedesco",
       "sub": "1a",

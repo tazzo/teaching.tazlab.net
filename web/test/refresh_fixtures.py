@@ -81,6 +81,13 @@ def main() -> None:
                "&difficulty=medium&seed=1&count=20&figure=full",
         "body": None,
     }
+    # the comparatives page fills itself on entry: the whole ten-card batch at the seed
+    # and count app.js itself asks for, so the suite renders the real pop-up-gap page
+    items["popup_gap"] = {
+        "url": "/api/generate?topic=english.grammar.comparatives_superlatives"
+               "&difficulty=easy&seed=1&count=10&figure=full",
+        "body": None,
+    }
     # the German page: the whole batch at the seed and the count the page itself asks for,
     # so the suite renders real cards of that page — completions and multiple choices in
     # one pool — and not a hand-written imitation of one

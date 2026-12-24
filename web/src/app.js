@@ -1,7 +1,12 @@
 // SPA: macro -> sub-topic -> page. Everything is driven by GET /api/pages, so the
 import { renderConfigurator } from "./config.js";
 // navigation tree lives on the server and the client only renders it.
-import { renderItemForKind, renderSchedeList, el } from "./pages.js";
+import {
+  renderItemForKind,
+  renderPopupGapSummary,
+  renderSchedeList,
+  el,
+} from "./pages.js";
 
 const state = { strings: {}, nav: null };
 let strings = {};
@@ -238,7 +243,7 @@ async function fetchItems(topic, difficulty, seed, count, figureMode, options) {
 // `completion_choice` belongs here for the same reason: the German pages are a worksheet
 // of eighteen cards, and a student opens them to work, not to roll a dice.
 const SELF_LOADING_KINDS = new Set([
-  "multiple_choice", "classification_choice", "completion_choice",
+  "multiple_choice", "classification_choice", "completion_choice", "popup_gap",
 ]);
 
 function renderPage(macro, sub, page) {
@@ -303,6 +308,13 @@ function renderPage(macro, sub, page) {
         const seed = seedFromUrl() ?? 1;
         const items = await fetchItems(page.topic, difficulty, seed, count, "full", null);
         status.textContent = "";
+        if (page.kind === "popup_gap") {
+          const cards = items.map((item, index) => renderItemForKind(
+            page.kind, item, index, { strings, page }));
+          cards.forEach((card) => results.append(card));
+          results.append(renderPopupGapSummary(cards, { strings }));
+          return;
+        }
         items.forEach((item, index) => {
           results.append(renderItemForKind(page.kind, item, index, { strings, page }));
         });

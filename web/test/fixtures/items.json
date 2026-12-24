@@ -3178,6 +3178,341 @@
       "options": {}
     }
   },
+  "popup_gap": {
+    "url": "/api/generate?topic=english.grammar.comparatives_superlatives&difficulty=easy&seed=1&count=10&figure=full",
+    "body": {
+      "topic": "english.grammar.comparatives_superlatives",
+      "difficulty": "easy",
+      "seed": 1,
+      "items": [
+        {
+          "index": 0,
+          "statement": {
+            "key": "My schoolbag is [[blank]] than yours.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{bigger}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "bigger",
+                "more big",
+                "biggest",
+                "big"
+              ],
+              "correct": [
+                "bigger"
+              ],
+              "explanation": [
+                "«big» è un aggettivo breve di una sillaba che finisce in consonante-vocale-consonante: si raddoppia la consonante finale e si aggiunge -er → bigger. «than» introduce il comparativo."
+              ],
+              "glossary_word": [
+                "schoolbag",
+                "yours"
+              ],
+              "glossary_meaning": [
+                "zaino",
+                "il tuo"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 1,
+          "statement": {
+            "key": "Mount Everest is the [[blank]] mountain in the world.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{highest}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "high",
+                "most high",
+                "highest",
+                "higher"
+              ],
+              "correct": [
+                "highest"
+              ],
+              "explanation": [
+                "«high» è un aggettivo breve: al superlativo si aggiunge -est → the highest. La struttura «the ... in the world» indica il gruppo di confronto."
+              ],
+              "glossary_word": [],
+              "glossary_meaning": []
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 2,
+          "statement": {
+            "key": "English is [[blank]] than maths for me.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{easier}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "easiest",
+                "more easy",
+                "easy",
+                "easier"
+              ],
+              "correct": [
+                "easier"
+              ],
+              "explanation": [
+                "«easy» finisce in consonante + y: la y diventa i e si aggiunge -er → easier. «than» introduce il comparativo."
+              ],
+              "glossary_word": [
+                "maths"
+              ],
+              "glossary_meaning": [
+                "matematica (materia)"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 3,
+          "statement": {
+            "key": "Lia is the [[blank]] girl in the class.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{happiest}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "happier",
+                "more happy",
+                "happy",
+                "happiest"
+              ],
+              "correct": [
+                "happiest"
+              ],
+              "explanation": [
+                "«happy» è un aggettivo che finisce in consonante + y: al superlativo la y diventa i e si aggiunge -est → the happiest. «the ... in the class» indica il gruppo di confronto."
+              ],
+              "glossary_word": [],
+              "glossary_meaning": []
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 4,
+          "statement": {
+            "key": "This book is [[blank]] than that magazine.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{more interesting}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "most interesting",
+                "interesting",
+                "more interesting",
+                "interestinger"
+              ],
+              "correct": [
+                "more interesting"
+              ],
+              "explanation": [
+                "«interesting» è un aggettivo lungo (tre sillabe): il comparativo si forma con more + aggettivo → more interesting. «than» introduce il confronto."
+              ],
+              "glossary_word": [
+                "magazine"
+              ],
+              "glossary_meaning": [
+                "rivista"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 5,
+          "statement": {
+            "key": "This is the [[blank]] match of the season.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{most exciting}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "excitingest",
+                "most exciting",
+                "more exciting",
+                "exciting"
+              ],
+              "correct": [
+                "most exciting"
+              ],
+              "explanation": [
+                "«exciting» è un aggettivo lungo: il superlativo si forma con the most + aggettivo → the most exciting. «of the season» indica il gruppo di confronto."
+              ],
+              "glossary_word": [
+                "match",
+                "season"
+              ],
+              "glossary_meaning": [
+                "partita",
+                "stagione"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 6,
+          "statement": {
+            "key": "This is the [[blank]] cake in the bakery.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{best}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "best",
+                "better",
+                "goodest",
+                "most good"
+              ],
+              "correct": [
+                "best"
+              ],
+              "explanation": [
+                "«good» è irregolare: good → better (comparativo) → the best (superlativo). Qui serve il superlativo con «the»."
+              ],
+              "glossary_word": [
+                "bakery"
+              ],
+              "glossary_meaning": [
+                "panetteria"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 7,
+          "statement": {
+            "key": "My old phone is [[blank]] than my new one.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{worse}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "more bad",
+                "worst",
+                "badder",
+                "worse"
+              ],
+              "correct": [
+                "worse"
+              ],
+              "explanation": [
+                "«bad» è irregolare: bad → worse (comparativo) → the worst (superlativo). Qui serve il comparativo con «than»."
+              ],
+              "glossary_word": [],
+              "glossary_meaning": []
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 8,
+          "statement": {
+            "key": "The station is [[blank]] from here than the park.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{farther}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "farther",
+                "farer",
+                "more far",
+                "farthest"
+              ],
+              "correct": [
+                "farther"
+              ],
+              "explanation": [
+                "«far» è irregolare: far → farther (comparativo) → the farthest (superlativo). Qui serve il comparativo con «than»."
+              ],
+              "glossary_word": [
+                "station"
+              ],
+              "glossary_meaning": [
+                "stazione"
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 9,
+          "statement": {
+            "key": "The museum is the [[blank]] place on the map.",
+            "params": {}
+          },
+          "steps": [],
+          "answer": {
+            "latex": "\\textbf{farthest}",
+            "kind": "popup_gap",
+            "payload": {
+              "options": [
+                "most far",
+                "farthest",
+                "farer",
+                "farther"
+              ],
+              "correct": [
+                "farthest"
+              ],
+              "explanation": [
+                "«far» è irregolare: far → farther (comparativo) → the farthest (superlativo). Qui serve il superlativo con «the»."
+              ],
+              "glossary_word": [
+                "museum",
+                "map"
+              ],
+              "glossary_meaning": [
+                "museo",
+                "mappa"
+              ]
+            }
+          },
+          "figure": null
+        }
+      ],
+      "options": {}
+    }
+  },
   "german_completion": {
     "url": "/api/generate?topic=german.unit1a.laender&difficulty=easy&seed=1&count=18&figure=full",
     "body": {

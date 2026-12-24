@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from typing import Protocol
 
+from app.generators.english.comparatives_superlatives import (
+    TOPIC as COMPARATIVES_SUPERLATIVES,
+)
 from app.generators.english.present_perfect import TOPIC as PRESENT_PERFECT
 from app.generators.english.present_perfect_medium import TOPIC as PRESENT_PERFECT_MEDIUM
 from app.generators.english.present_perfect_simple_continuous import (
@@ -39,6 +42,7 @@ class Topic(Protocol):
 
 TOPICS: dict[str, Topic] = {
     # english — grammar
+    COMPARATIVES_SUPERLATIVES.id: COMPARATIVES_SUPERLATIVES,
     PRESENT_PERFECT.id: PRESENT_PERFECT,
     PRESENT_PERFECT_MEDIUM.id: PRESENT_PERFECT_MEDIUM,
     PRESENT_PERFECT_SIMPLE_CONTINUOUS.id: PRESENT_PERFECT_SIMPLE_CONTINUOUS,
