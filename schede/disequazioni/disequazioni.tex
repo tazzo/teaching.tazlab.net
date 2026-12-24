@@ -1,0 +1,139 @@
+%% ---------------------------------------------------------------------
+%%  Disequazioni di 1° grado — i passaggi per risolverle, in UNA pagina A4.
+%%
+%%  L'ECCEZIONE DELL'OPERATORE (3/12/2026), da rispettare alla lettera:
+%%  «questa non è da fare con uno schema visuale perché questi qua sono
+%%  solo i passaggi per risolvere una disequazione di primo grado».
+%%
+%%  Cioè: qui NON si usano le forme della casa. Niente \formaQuadrato,
+%%  \formaTriangolo, \formaCerchio, \formaRombo: in una scheda procedurale
+%%  la formula non rappresenta una quantità da riconoscere, è un'istruzione
+%%  da eseguire — e la x con il suo numero si legge meglio di un cerchio
+%%  verde. Lo stile della casa resta (testata, sezioni numerate, tabella,
+%%  piede «Pagina 1 di 1», una pagina A4, le spaziature della libreria);
+%%  cambia il linguaggio visivo, che qui è procedurale e non simbolico.
+%%  Conseguenza per le prove: tests/test_schede_disequazioni.py misura
+%%  l'OPPOSTO delle altre schede — qui la x DEVE esserci e le \forma*
+%%  NON devono esserci.
+%%
+%%  Il contenuto è quello del suo PDF «Disequazioni-di-1-grado-Materiale-
+%%  compensativo.pdf» (121550 byte, tests/golden/schede/disequazioni-
+%%  operatore.pdf): i quattro passaggi parola per parola, la tabella dei
+%%  casi particolari, e la frase del passo 4 che lui ha dettato —
+%%  «Dividi ambo i membri per il numero che sta davanti alla x» — al posto
+%%  del più generico «dividi il numero a destra…».
+%%
+%%  AGGIUNTA SUA RICHIESTA: i due esempi del passo finale, uno con il
+%%  coefficiente positivo (verso invariato) e uno con il negativo (verso
+%%  girato), con i passaggi in chiaro — la regola del segno senza un
+%%  esempio non si capisce. I numeri sono scelti perché il conto venga
+%%  giusto, e sono verificati da una prova (test_gli_esempi_dicono_il_vero).
+%%
+%%  Qui non c'è grafica: tutto sta in ../schede.sty.
+%% ---------------------------------------------------------------------
+\documentclass[10pt]{article}
+\usepackage{schede}
+
+%% Testata e piede dentro la zona che ogni stampante sa stampare.
+\schedaMarginiSicuri
+%% Tre sezioni in una pagina: si toglie respiro agli SPAZI, non al testo.
+\schedaCompatta
+
+\schedaTitolo{Disequazioni di 1° grado}
+             {Materiale compensativo \textperiodcentered\ Algebra}
+\schedaPiede{Scheda procedurale — Disequazioni di primo grado}
+
+\begin{document}
+
+%% Il titolo del suo foglio, in grigio sotto la testata: la testata è corta
+%% perché deve stare su una riga, il titolo per esteso sta qui.
+{\raggedright\footnotesize\color{schedeGrigio}%
+ Come risolvere una disequazione di 1° grado: i passaggi nell'ordine, la
+ regola del segno, i casi particolari\par}
+\vspace{2pt}
+
+%% =====================================================================
+\schedaSezione{1}{I quattro passaggi, nell'ordine}
+%% =====================================================================
+\schedaColonne{0.245}{0.455}{0.30}
+\begin{schedaTabella}{Passo}{Cosa si fa}{Da tenere a mente}
+
+  \riga{\voce{Togli parentesi e denominatori}{(passo 1)}}
+       {Esegui eventuali moltiplicazioni per eliminare le parentesi. Se ci
+        sono frazioni, calcola il minimo comune multiplo (m.c.m.) per
+        togliere i denominatori.}
+       {Prima si tolgono parentesi e denominatori: finché ci sono, i
+        termini non si possono spostare.}
+
+  \riga{\voce{Sposta i termini}{(passo 2 — Principio del trasporto)}}
+       {Porta tutti i termini con la \(x\) a sinistra del simbolo e tutti i
+        numeri a destra.}
+       {\textbf{Chi attraversa il simbolo cambia segno}: un $+3$ che passa a
+        destra diventa $-3$, un $-3$ che passa diventa $+3$.}
+
+  \riga{\voce{Somma i termini simili}{(passo 3)}}
+       {Calcola insieme tutte le \(x\) a sinistra e calcola insieme tutti i
+        numeri a destra.}
+       {Alla fine restano una \(x\) con il suo numero davanti a sinistra, e
+        un numero solo a destra.}
+
+  \riga{\voce{Trova la \(x\)}{(passo 4 — ATTENZIONE AL SEGNO!)}}
+       {\textbf{Dividi ambo i membri per il numero che sta davanti alla
+        \(x\)}, poi controlla il segno di quel numero.}
+       {\textbf{POSITIVO} (\(+\)): il verso \textbf{RESTA UGUALE}.\par
+        \vspace{1pt}\textbf{NEGATIVO} ($-$): \textbf{GIRA IL VERSO}
+        ($>$ diventa $<$, $\ge$ diventa $\le$, e viceversa).}
+
+\end{schedaTabella}
+
+%% =====================================================================
+\schedaSezione{2}{La regola del segno, con due esempi}
+%% =====================================================================
+\schedaColonne{0.24}{0.30}{0.46}
+\begin{schedaTabella}{Il numero davanti alla \(x\)}{Il verso}{L'esempio, passaggio per passaggio}
+
+  \riga{\voce{POSITIVO (\(+\))}{(il verso RESTA UGUALE)}}
+       {il verso non si tocca}
+       {$2x-3>5$\par\vspace{1.5pt}
+        $2x>5+3$\hspace{8pt}{\footnotesize\color{schedeGrigio}il $-3$ cambia segno}\par\vspace{1.5pt}
+        $2x>8$\par\vspace{1.5pt}
+        $x>\dfrac{8}{2}$\hspace{8pt}{\footnotesize\color{schedeGrigio}divido per $+2$}\par\vspace{1.5pt}
+        $\boldsymbol{x>4}$}
+
+  \riga{\voce{NEGATIVO ($-$)}{(GIRA IL VERSO)}}
+       {$>$ diventa $<$, $\ge$ diventa $\le$}
+       {$-2x>6$\par\vspace{1.5pt}
+        $x<\dfrac{6}{-2}$\hspace{8pt}{\footnotesize\color{schedeGrigio}divido per $-2$: il verso gira}\par\vspace{1.5pt}
+        $\boldsymbol{x<-3}$\par\vspace{5pt}
+        $-2x+1\ge 7$\par\vspace{1.5pt}
+        $-2x\ge 6$\par\vspace{1.5pt}
+        $\boldsymbol{x\le -3}$}
+
+\end{schedaTabella}
+
+{\footnotesize\color{schedeGrigio}%
+ Controllo veloce: prendi un numero dalla parte giusta e sostituiscilo nella
+ disequazione di partenza — deve tornare vera. Nell'esempio positivo
+ \(x=5\) dà \(2\cdot 5-3=7>5\); in quello negativo \(x=-4\) dà
+ \(-2\cdot(-4)=8>6\). Se il numero che hai scelto non torna, hai girato il
+ verso dalla parte sbagliata.\par}
+
+%% =====================================================================
+\schedaSezione{3}{Casi particolari: quando la \(x\) sparisce}
+%% =====================================================================
+\schedaColonne{0.30}{0.40}{0.30}
+\begin{schedaTabella}{La frase che ottieni}{Cosa vuol dire}{La soluzione}
+
+  \riga{\voce{VERA}{(es. \(0>-3\) oppure \(0\le 4\))}}
+       {Le \(x\) si sono semplificate e resta un'affermazione vera, qualunque
+        numero tu metta al posto della \(x\).}
+       {\textbf{Sempre verificata}\par\vspace{1pt}$\forall x\in\mathbb{R}$}
+
+  \riga{\voce{FALSA}{(es. \(0>5\) oppure \(0<-2\))}}
+       {Resta un'affermazione falsa, qualunque numero tu metta al posto
+        della \(x\): non c'è nessuna \(x\) che la renda vera.}
+       {\textbf{Impossibile}\par\vspace{1pt}$\nexists x\in\mathbb{R}$}
+
+\end{schedaTabella}
+
+\end{document}
