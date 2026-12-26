@@ -928,6 +928,8 @@ export function renderPopupGapPage(item, index, context) {
       const meaning = glossary.get(token.toLowerCase());
       const word = el("button", "word-button", token);
       word.type = "button";
+      word.dataset.meaning = meaning;
+      word.title = meaning;
       word.setAttribute("aria-haspopup", "dialog");
       word.setAttribute("aria-label", `${token} \u2014 ${t("ui.popup_gap_translation", "Traduzione")}`);
       word.addEventListener("click", () => {

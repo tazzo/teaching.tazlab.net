@@ -1,12 +1,9 @@
 """So / such / too / enough grammar exercise (English, A2/B1).
 
-Twenty fixed fill-in-the-blank sentences contrasting intensifiers and quantifiers:
-- so + adjective / adverb (+ that ...)
-- such (+ a/an) + (adjective +) noun (+ that ...)
-- too + adjective / adverb, too many + countable plural noun, too much + uncountable noun
-- adjective / adverb + enough, enough + noun
-
-Immediate per-card feedback explains the rule in Italian once verified.
+Twenty fixed fill-in-the-blank sentences using the `popup_gap` interaction model:
+- tapping the blank opens a four-option dropdown/pop-up ("tipo tendina")
+- harder words carry an Italian hover/click translation and English audio pronunciation
+- one final check scores the whole worksheet and explains every grammar rule.
 """
 
 from __future__ import annotations
@@ -15,9 +12,9 @@ import random
 from typing import NamedTuple
 
 from app.core.verify import VerificationResult
-from app.generators.base import Answer, Item, Step
+from app.generators.base import Answer, Item
 
-BLANK = "______"
+BLANK = "[[blank]]"
 VALID_CHOICES = frozenset({"so", "such", "too", "too many", "too much", "enough"})
 
 
@@ -26,230 +23,209 @@ class QuestionSpec(NamedTuple):
     options: tuple[str, str, str, str]
     correct: str
     explanation: str
-    clue: str
-    rule: str
+    glossary: tuple[tuple[str, str], ...] = ()
 
 
 QUESTIONS: tuple[QuestionSpec, ...] = (
     QuestionSpec(
-        sentence="The film was ______ boring that we left early.",
+        sentence=f"The film was {BLANK} boring that we left early.",
         options=("so", "such", "too", "enough"),
         correct="so",
         explanation=(
             "Davanti a un aggettivo solo ('boring') seguito dalla conseguenza con 'that', "
             "si usa 'so'. 'Such' richiede un sostantivo dopo l'aggettivo."
         ),
-        clue="Aggettivo 'boring' senza sostantivo + frase consecutiva introdotta da 'that'.",
-        rule="Struttura consecutiva con aggettivo o avverbio da solo: so + aggettivo/avverbio + that.",
+        glossary=(("boring", "noioso"), ("left", "siamo andati via (passato di leave)"), ("early", "presto")),
     ),
     QuestionSpec(
-        sentence="She is ______ a kind teacher.",
+        sentence=f"She is {BLANK} a kind teacher.",
         options=("so", "such", "too", "enough"),
         correct="such",
         explanation=(
             "C'è un sintagma nominale singolare con articolo indeterminativo ('a kind teacher'): "
             "con articolo + aggettivo + sostantivo si usa 'such', mai 'so'."
         ),
-        clue="Sintagma nominale singolare numerabile: 'a kind teacher'.",
-        rule="Con sostantivo singolare numerabile: such + a/an (+ aggettivo) + sostantivo.",
+        glossary=(("kind", "gentile"), ("teacher", "insegnante")),
     ),
     QuestionSpec(
-        sentence="They are ______ nice neighbours.",
+        sentence=f"They are {BLANK} nice neighbours.",
         options=("too", "so", "such", "enough"),
         correct="such",
         explanation=(
             "Davanti a un sostantivo plurale preceduto da aggettivo ('nice neighbours') "
             "si usa 'such' senza articolo indeterminativo."
         ),
-        clue="Sostantivo plurale ('nice neighbours') senza articolo.",
-        rule="Con sostantivo plurale o non numerabile: such (+ aggettivo) + sostantivo.",
+        glossary=(("neighbours", "vicini di casa"),),
     ),
     QuestionSpec(
-        sentence="He speaks ______ fast that I can't follow him.",
+        sentence=f"He speaks {BLANK} fast that I can't follow him.",
         options=("such", "too", "enough", "so"),
         correct="so",
         explanation=(
             "Davanti all'avverbio 'fast' seguito dalla conseguenza con 'that' si usa 'so'. "
             "'Too' non regge una proposizione consecutiva introdotta da 'that'."
         ),
-        clue="Avverbio 'fast' da solo + conseguenza con 'that'.",
-        rule="Si usa so + aggettivo o avverbio + that per esprimere una conseguenza.",
+        glossary=(("speaks", "parla"), ("follow", "seguire / capire")),
     ),
     QuestionSpec(
-        sentence="It was ______ a hot day that we went to the lake.",
+        sentence=f"It was {BLANK} a hot day that we went to the lake.",
         options=("such", "so", "too", "enough"),
         correct="such",
         explanation=(
             "'a hot day' è un sintagma nominale singolare con articolo 'a' seguito da 'that': "
             "si usa 'such' (such a hot day that...)."
         ),
-        clue="Articolo 'a' + aggettivo + sostantivo ('a hot day') + 'that'.",
-        rule="Struttura consecutiva con sostantivo singolare: such + a/an + aggettivo + sostantivo + that.",
+        glossary=(("lake", "lago"),),
     ),
     QuestionSpec(
-        sentence="This bag is ______ heavy for me.",
+        sentence=f"This bag is {BLANK} heavy for me.",
         options=("so", "too", "such", "enough"),
         correct="too",
         explanation=(
             "Prima dell'aggettivo 'heavy' con senso di eccesso rispetto a chi parla ('for me' = "
-            "più del necessario/sopportabile) si usa 'too'."
+            "più del necessario o sopportabile) si usa 'too'."
         ),
-        clue="Aggettivo 'heavy' + limite personale ('for me'): indica eccesso.",
-        rule="too + aggettivo indica un eccesso che impedisce o rende difficile qualcosa.",
+        glossary=(("heavy", "pesante"),),
     ),
     QuestionSpec(
-        sentence="There are ______ cars in this street.",
+        sentence=f"There are {BLANK} cars in this street.",
         options=("too much", "too", "too many", "enough"),
         correct="too many",
         explanation=(
             "'cars' è un sostantivo plurale numerabile (countable): per indicare una quantità "
             "eccessiva di cose numerabili si usa 'too many', non 'too much'."
         ),
-        clue="Sostantivo plurale numerabile ('cars').",
-        rule="Con sostantivi plurali numerabili (countable) si usa too many.",
+        glossary=(("street", "strada / via"),),
     ),
     QuestionSpec(
-        sentence="You drink ______ coffee in the evening.",
+        sentence=f"You drink {BLANK} coffee in the evening.",
         options=("too many", "so", "enough", "too much"),
         correct="too much",
         explanation=(
             "'coffee' è un sostantivo non numerabile (uncountable): per indicare una quantità "
             "eccessiva si usa 'too much', non 'too many'."
         ),
-        clue="Sostantivo non numerabile ('coffee') in contesto di eccesso.",
-        rule="Con sostantivi non numerabili (uncountable) si usa too much.",
+        glossary=(("evening", "sera"),),
     ),
     QuestionSpec(
-        sentence="Is the water warm ______ for a swim?",
+        sentence=f"Is the water warm {BLANK} for a swim?",
         options=("enough", "too", "so", "such"),
         correct="enough",
         explanation=(
             "Lo spazio viene subito dopo l'aggettivo ('warm'): solo 'enough' segue "
             "l'aggettivo per chiedere se la qualità è sufficiente."
         ),
-        clue="Posizione dopo l'aggettivo ('warm ...').",
-        rule="'enough' segue sempre aggettivi e avverbi: aggettivo/avverbio + enough.",
+        glossary=(("warm", "calda / tiepida"), ("swim", "nuotata / bagno")),
     ),
     QuestionSpec(
-        sentence="We haven't got ______ chairs for everyone.",
+        sentence=f"We haven't got {BLANK} chairs for everyone.",
         options=("too much", "enough", "too many", "so"),
         correct="enough",
         explanation=(
             "In frase negativa davanti al sostantivo 'chairs' indica quantità sufficiente "
             "('abbastanza sedie per tutti'): si usa 'enough' prima del sostantivo."
         ),
-        clue="Frase negativa + sostantivo 'chairs' + 'for everyone' (quantità necessaria).",
-        rule="'enough' precede sempre il sostantivo: enough + sostantivo.",
+        glossary=(("chairs", "sedie"), ("everyone", "tutti")),
     ),
     QuestionSpec(
-        sentence="The soup was ______ salty.",
+        sentence=f"The soup was {BLANK} salty.",
         options=("such", "too", "so", "enough"),
         correct="so",
         explanation=(
-            "Davanti a un singolo aggettivo ('salty') per rafforzarlo senza esprimere un rifiuto "
-            "o eccesso con 'for/to' si usa 'so' ('così salata'). 'Such' richiede un sostantivo."
+            "Davanti a un singolo aggettivo ('salty') per rafforzarlo senza esprimere un eccesso "
+            "con 'for/to' si usa 'so' ('così salata'). 'Such' richiede un sostantivo."
         ),
-        clue="Solo aggettivo predicativo ('salty'), nessun sostantivo dopo.",
-        rule="so + aggettivo rafforza l'aggettivo ('così...'); such richiede un nome.",
+        glossary=(("soup", "zuppa / minestra"), ("salty", "salata")),
     ),
     QuestionSpec(
-        sentence="It is ______ an interesting book.",
+        sentence=f"It is {BLANK} an interesting book.",
         options=("so", "too", "enough", "such"),
         correct="such",
         explanation=(
             "Davanti al gruppo 'an interesting book' (articolo + aggettivo + sostantivo) "
             "si usa sempre 'such', mai 'so'."
         ),
-        clue="Sintagma nominale con articolo 'an' ('an interesting book').",
-        rule="Con articolo indeterminativo + nome: such + a/an (+ aggettivo) + sostantivo.",
+        glossary=(("interesting", "interessante"),),
     ),
     QuestionSpec(
-        sentence="We had ______ good weather in June.",
+        sentence=f"We had {BLANK} good weather in June.",
         options=("such", "so", "too much", "enough"),
         correct="such",
         explanation=(
             "'weather' è un sostantivo non numerabile senza articolo: con aggettivo + sostantivo "
             "non numerabile si usa 'such', non 'so'."
         ),
-        clue="Sostantivo non numerabile ('good weather') senza articolo.",
-        rule="Con sostantivi non numerabili si usa such senza articolo: such + aggettivo + nome.",
+        glossary=(("weather", "tempo (meteorologico)"), ("June", "giugno")),
     ),
     QuestionSpec(
-        sentence="She was ______ tired that she fell asleep on the sofa.",
+        sentence=f"She was {BLANK} tired that she fell asleep on the sofa.",
         options=("such", "so", "too", "enough"),
         correct="so",
         explanation=(
             "Dopo l'intensificatore c'è solo l'aggettivo 'tired' e poi la conseguenza 'that...': "
             "la forma corretta è 'so'."
         ),
-        clue="Aggettivo solo ('tired') + proposizione consecutiva con 'that'.",
-        rule="so + aggettivo + that collega una qualità intensa alla sua conseguenza.",
+        glossary=(("tired", "stanca"), ("asleep", "addormentata (fell asleep = si è addormentata)"), ("sofa", "divano")),
     ),
     QuestionSpec(
-        sentence="He is ______ a good player that every team wants him.",
+        sentence=f"He is {BLANK} a good player that every team wants him.",
         options=("so", "too", "such", "enough"),
         correct="such",
         explanation=(
             "'a good player' contiene l'articolo 'a' e il sostantivo 'player' prima di 'that': "
             "serve 'such' (such a good player that...)."
         ),
-        clue="Articolo 'a' + aggettivo + sostantivo ('a good player') + 'that'.",
-        rule="Con nome singolare davanti a 'that': such + a/an + aggettivo + nome + that.",
+        glossary=(("player", "giocatore"), ("team", "squadra")),
     ),
     QuestionSpec(
-        sentence="These shoes are ______ small for you.",
+        sentence=f"These shoes are {BLANK} small for you.",
         options=("so", "such", "enough", "too"),
         correct="too",
         explanation=(
             "Davanti all'aggettivo 'small' per dire che superano il limite utile per te ('for you') "
             "si usa 'too' ('troppo piccole')."
         ),
-        clue="Aggettivo 'small' + destinatario 'for you' (senso di eccesso).",
-        rule="too + aggettivo (+ for + persona) esprime qualcosa di eccessivo o inadatto.",
+        glossary=(("shoes", "scarpe"),),
     ),
     QuestionSpec(
-        sentence="There were ______ students in the classroom.",
+        sentence=f"There were {BLANK} students in the classroom.",
         options=("too many", "too much", "too", "so"),
         correct="too many",
         explanation=(
             "'students' è un sostantivo plurale numerabile: per esprimere un numero eccessivo di "
             "persone o oggetti numerabili serve 'too many', non 'too much'."
         ),
-        clue="Sostantivo plurale numerabile ('students').",
-        rule="too many si usa con i sostantivi plurali numerabili (countable).",
+        glossary=(("classroom", "aula / classe"),),
     ),
     QuestionSpec(
-        sentence="There's ______ noise in here.",
+        sentence=f"There's {BLANK} noise in here.",
         options=("too many", "too much", "such", "enough"),
         correct="too much",
         explanation=(
             "'noise' (rumore) è un sostantivo non numerabile singolare ('There is'): "
             "l'eccesso di quantità si esprime con 'too much'."
         ),
-        clue="Verbo singolare 'There is' + nome non numerabile ('noise').",
-        rule="too much si usa con i sostantivi non numerabili (uncountable).",
+        glossary=(("noise", "rumore"),),
     ),
     QuestionSpec(
-        sentence="He isn't old ______ to drive.",
+        sentence=f"He isn't old {BLANK} to drive.",
         options=("so", "too", "enough", "such"),
         correct="enough",
         explanation=(
             "Lo spazio segue l'aggettivo 'old' e precede l'infinito con 'to' ('to drive'): "
             "'enough' si mette sempre dopo l'aggettivo."
         ),
-        clue="Posizione dopo l'aggettivo 'old' + infinito 'to drive'.",
-        rule="aggettivo + enough (+ to + verbo) indica il grado necessario per fare qualcosa.",
+        glossary=(("drive", "guidare"),),
     ),
     QuestionSpec(
-        sentence="Have we got ______ time to finish?",
+        sentence=f"Have we got {BLANK} time to finish?",
         options=("too many", "too much", "so", "enough"),
         correct="enough",
         explanation=(
             "In domanda davanti al sostantivo non numerabile 'time' + 'to finish' si chiede se "
             "c'è il tempo necessario: 'enough' precede il sostantivo."
         ),
-        clue="Sostantivo 'time' + infinito 'to finish' (quantità necessaria).",
-        rule="'enough' precede il sostantivo: enough + sostantivo (+ to + verbo).",
+        glossary=(("finish", "finire"),),
     ),
 )
 
@@ -269,22 +245,19 @@ class SoSuchTooEnoughTopic:
         index: int,
         options: dict | None = None,
     ) -> Item:
-        # Fixed twenty-sentence worksheet: index picks the sentence in authored order so
-        # every reload preserves the sequence and explanations.
+        # Fixed twenty-sentence popup_gap worksheet matching the comparatives interaction.
         spec = QUESTIONS[index % len(QUESTIONS)]
 
         payload = {
             "options": list(spec.options),
             "correct": [spec.correct],
             "explanation": [spec.explanation],
+            "glossary_word": [word for word, _ in spec.glossary],
+            "glossary_meaning": [meaning for _, meaning in spec.glossary],
         }
-        steps = (
-            Step(label_key="step.grammar_analysis", latex=f"\\text{{{spec.clue}}}"),
-            Step(label_key="step.rule_application", latex=f"\\text{{{spec.rule}}}"),
-        )
         answer = Answer(
-            latex=f"\\text{{{spec.correct}}}",
-            kind="multiple_choice",
+            latex=f"\\textbf{{{spec.correct}}}",
+            kind="popup_gap",
             payload=payload,
         )
         return Item(
@@ -294,7 +267,7 @@ class SoSuchTooEnoughTopic:
             index=index,
             params={},
             statement_key=spec.sentence,
-            steps=steps,
+            steps=(),
             answer=answer,
         )
 
@@ -303,10 +276,10 @@ class SoSuchTooEnoughTopic:
             return VerificationResult(False, "topic_mismatch")
         if item.difficulty not in self.difficulties:
             return VerificationResult(False, "invalid_difficulty")
-        if item.answer.kind != "multiple_choice":
+        if item.answer.kind != "popup_gap":
             return VerificationResult(False, "kind_mismatch")
         if BLANK not in item.statement_key:
-            return VerificationResult(False, "missing_blank")
+            return VerificationResult(False, "missing_gap")
 
         payload = item.answer.payload
         options = payload.get("options", [])
@@ -325,8 +298,13 @@ class SoSuchTooEnoughTopic:
         if not explanation or not explanation[0].strip():
             return VerificationResult(False, "missing_explanation")
 
-        if len(item.steps) < 2:
-            return VerificationResult(False, "missing_steps")
+        words = payload.get("glossary_word", [])
+        meanings = payload.get("glossary_meaning", [])
+        if len(words) != len(meanings) or not words:
+            return VerificationResult(False, "glossary_mismatch")
+        if any(not word.strip() or not meaning.strip()
+               for word, meaning in zip(words, meanings)):
+            return VerificationResult(False, "empty_glossary_entry")
 
         return VerificationResult(True, "ok")
 

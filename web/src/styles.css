@@ -906,6 +906,11 @@ a { color: var(--accent-dark); text-underline-offset: 2px; }
   vertical-align: baseline;
   cursor: pointer;
 }
+.gap-button::after {
+  content: " \25be";
+  font-size: 0.78em;
+  opacity: 0.78;
+}
 .gap-button:hover:not(:disabled) { filter: brightness(0.96); }
 .gap-button.filled { background: var(--surface-alt); }
 .gap-button:disabled { cursor: default; opacity: 1; }
@@ -920,6 +925,7 @@ a { color: var(--accent-dark); text-underline-offset: 2px; }
   color: var(--danger);
 }
 .word-button {
+  position: relative;
   display: inline;
   margin: 0;
   padding: 0 0.08rem;
@@ -934,6 +940,30 @@ a { color: var(--accent-dark); text-underline-offset: 2px; }
 .word-button:hover {
   background: var(--accent-soft);
   color: var(--accent-dark);
+}
+@media (hover: hover) {
+  .word-button[data-meaning]:hover::after,
+  .word-button[data-meaning]:focus-visible::after {
+    content: attr(data-meaning);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.45rem);
+    transform: translateX(-50%);
+    z-index: 40;
+    min-width: max-content;
+    max-width: 16rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--font-sans);
+    font-size: var(--size-xs);
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: normal;
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+  }
 }
 .popup-gap-feedback { margin-top: var(--space-3); }
 .popup-gap-feedback.choice-status.good,

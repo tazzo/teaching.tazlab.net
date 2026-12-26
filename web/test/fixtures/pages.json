@@ -582,7 +582,7 @@
       "id": "english-so-such-too-enough",
       "macro": "english",
       "sub": "grammatica",
-      "kind": "multiple_choice",
+      "kind": "popup_gap",
       "topic": "english.grammar.so_such_too_enough",
       "difficulty": "easy",
       "difficulties": [

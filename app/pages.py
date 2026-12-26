@@ -171,7 +171,7 @@ PAGES: tuple[Page, ...] = (
          "english.grammar.comparatives_superlatives", "easy",
          "page.english.comparatives_superlatives", 40, count=20,
          intro_key="intro.english.comparatives_superlatives"),
-    Page("english-so-such-too-enough", "english", "grammatica", MULTIPLE_CHOICE,
+    Page("english-so-such-too-enough", "english", "grammatica", POPUP_GAP,
          "english.grammar.so_such_too_enough", "easy",
          "page.english.so_such_too_enough", 50, count=20,
          intro_key="intro.english.so_such_too_enough"),

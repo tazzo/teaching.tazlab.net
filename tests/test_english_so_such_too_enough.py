@@ -1,6 +1,8 @@
-"""Tests for the twenty-sentence so / such / too / enough grammar worksheet."""
+"""Tests for the twenty-sentence so / such / too / enough popup_gap worksheet."""
 
 from __future__ import annotations
+
+import re
 
 from fastapi.testclient import TestClient
 
@@ -31,7 +33,7 @@ def _corrupt(item, **payload_changes):
     return type(item)(**{**item.__dict__, "answer": answer})
 
 
-def test_pool_has_twenty_distinct_questions_and_valid_rules() -> None:
+def test_pool_has_twenty_distinct_questions_and_glossary() -> None:
     assert len(QUESTIONS) == 20
     assert len({spec.sentence for spec in QUESTIONS}) == 20
     # Must be genuinely distinct from the existing comparatives worksheet.
@@ -45,21 +47,25 @@ def test_pool_has_twenty_distinct_questions_and_valid_rules() -> None:
         assert len(set(spec.options)) == 4, spec.sentence
         assert all(opt in VALID_CHOICES for opt in spec.options), spec.sentence
         assert spec.correct in spec.options, spec.sentence
-        for text in (spec.explanation, spec.clue, spec.rule):
-            assert text.strip(), spec.sentence
-            assert not set(text) & set("%&$#_\\{}"), (spec.sentence, text)
+        assert spec.explanation.strip(), spec.sentence
+        assert spec.glossary, spec.sentence
+        for word, meaning in spec.glossary:
+            assert word.strip() and meaning.strip(), spec.sentence
+            assert re.search(rf"\b{re.escape(word)}\b", spec.sentence, re.IGNORECASE), (
+                f"{word!r} is not in {spec.sentence!r}"
+            )
 
 
 def test_pool_covers_every_target_structure() -> None:
     assert {spec.correct for spec in QUESTIONS} == VALID_CHOICES
 
 
-def test_page_is_registered_in_english_section() -> None:
+def test_page_is_registered_as_popup_gap() -> None:
     page = find_page(PAGE_ID)
     assert page is not None
     assert page.macro == "english"
     assert page.sub == "grammatica"
-    assert page.kind == "multiple_choice"
+    assert page.kind == "popup_gap"
     assert page.kind in KINDS
     assert page.topic == TOPIC.id == "english.grammar.so_such_too_enough"
     assert TOPIC.id in TOPICS
@@ -88,11 +94,13 @@ def test_api_serves_twenty_ordered_cards_with_spread_positions() -> None:
     positions = []
     for item, spec in zip(items, QUESTIONS):
         assert item["statement"]["key"] == spec.sentence
-        assert item["answer"]["kind"] == "multiple_choice"
+        assert item["answer"]["kind"] == "popup_gap"
         payload = item["answer"]["payload"]
         assert payload["options"] == list(spec.options)
         assert payload["correct"] == [spec.correct]
         assert payload["explanation"] == [spec.explanation]
+        assert payload["glossary_word"] == [w for w, _ in spec.glossary]
+        assert payload["glossary_meaning"] == [m for _, m in spec.glossary]
         positions.append(payload["options"].index(spec.correct))
     assert set(positions) == {0, 1, 2, 3}
 
@@ -104,9 +112,10 @@ def test_verify_rejects_corrupted_items() -> None:
     assert TOPIC.verify(_corrupt(item, options=["so", "so", "too", "enough"])).reason == "duplicate_options"
     assert TOPIC.verify(_corrupt(item, options=["so", "such", "too"])).reason == "invalid_option_count"
     assert TOPIC.verify(_corrupt(item, options=["so", "such", "too", "bogus"])).reason == "invalid_choice_token"
-    assert TOPIC.verify(_corrupt(item, correct=["enough"])).ok  # 'enough' is in options
+    assert TOPIC.verify(_corrupt(item, correct=["enough"])).ok
     assert TOPIC.verify(_corrupt(item, correct=["too much"])).reason == "invalid_or_missing_correct_answer"
     assert TOPIC.verify(_corrupt(item, explanation=[""])).reason == "missing_explanation"
+    assert TOPIC.verify(_corrupt(item, glossary_meaning=[])).reason == "glossary_mismatch"
 
-    no_blank = type(item)(**{**item.__dict__, "statement_key": "The film was so boring."})
-    assert TOPIC.verify(no_blank).reason == "missing_blank"
+    no_gap = type(item)(**{**item.__dict__, "statement_key": "The film was so boring."})
+    assert TOPIC.verify(no_gap).reason == "missing_gap"

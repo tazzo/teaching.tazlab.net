@@ -1,5 +1,5 @@
-// Frontend end-to-end tests for the so / such / too / enough English worksheet,
-// plus site-wide subject accents, inline blanks, progress bar, and final score.
+// Frontend end-to-end tests for the so / such / too / enough English worksheet (popup_gap),
+// hover/click Italian translations, dropdown gap choices, progress bar, and site-wide accents.
 
 import { readFileSync } from "node:fs";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
@@ -48,9 +48,16 @@ const openPage = async () => {
   return [...view().querySelectorAll("article.card")];
 };
 
-const optionButton = (card, text) =>
-  [...card.querySelectorAll(".choice-option")]
-    .find((btn) => btn.querySelector(".choice-text").textContent.trim() === text);
+const gapOf = (card) => card.querySelector(".gap-button");
+const popupNow = () => document.querySelector(".word-popup");
+const optionsNow = () => [...popupNow().querySelectorAll(".gap-option")];
+
+const choose = (card, text) => {
+  gapOf(card).click();
+  const option = optionsNow().find((button) => button.textContent === text);
+  expect(option, `option ${text} not offered`).toBeTruthy();
+  option.click();
+};
 
 beforeAll(async () => {
   document.body.innerHTML =
@@ -71,58 +78,64 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+  document.querySelector(".word-popup")?.remove();
   vi.unstubAllGlobals();
   vi.stubGlobal("fetch", stubFetch());
 });
 
-describe("so / such / too / enough exercise", () => {
-  test("catalogue serves all 20 sentences under Inglese > Grammatica", () => {
+describe("so / such / too / enough popup_gap exercise", () => {
+  test("catalogue serves all 20 sentences as popup_gap under Inglese > Grammatica", () => {
     expect(PAGE).toBeTruthy();
     expect(PAGE.macro).toBe("english");
-    expect(PAGE.kind).toBe("multiple_choice");
+    expect(PAGE.kind).toBe("popup_gap");
     expect(PAGE.count).toBe(20);
     expect(BATCH).toHaveLength(20);
   });
 
-  test("renders evident inline blanks, Italian intro, and English green theme", async () => {
+  test("renders dropdown gap buttons, hover/click Italian glossary words, and English green theme", async () => {
     const cards = await openPage();
     expect(document.body.dataset.macro).toBe("english");
     expect(view().querySelector(".page-intro").textContent).toBe(strings[PAGE.intro_key]);
-    cards.forEach((card) => {
-      const blank = card.querySelector(".inline-blank");
-      expect(blank).not.toBeNull();
-      expect(blank.textContent).toBe("______");
-    });
+
+    const first = cards[0];
+    expect(gapOf(first).textContent).toBe("______");
+    const boringBtn = [...first.querySelectorAll(".word-button")]
+      .find((b) => b.textContent === "boring");
+    expect(boringBtn).toBeTruthy();
+    expect(boringBtn.dataset.meaning).toBe("noioso");
+    expect(boringBtn.title).toBe("noioso");
+
+    boringBtn.click();
+    expect(popupNow().querySelector(".word-popup-meaning").textContent).toBe("noioso");
   });
 
-  test("gives immediate green/red feedback with rule explanation and updates progress + final score", async () => {
+  test("dropdown gap selection updates live progress and final check scores all 20 cards", async () => {
     const cards = await openPage();
     const progress = view().querySelector(".worksheet-progress");
     expect(progress.hidden).toBe(false);
     expect(progress.querySelector(".progress-count").textContent).toBe("Completati: 0 su 20");
-    expect(view().querySelector(".worksheet-summary").hidden).toBe(true);
 
-    // Answer all 20: #0 intentionally wrong, #1..#19 right -> score 19 / 20
+    // Fill all 20: #0 intentionally wrong, #1..#19 right -> score 19 / 20
     cards.forEach((card, index) => {
       const payload = BATCH[index].answer.payload;
       const pick = index === 0
         ? payload.options.find((opt) => opt !== payload.correct[0])
         : payload.correct[0];
-      optionButton(card, pick).click();
-      card.querySelector(".page-actions button").click();
-
-      const status = card.querySelector(".choice-status");
-      expect(status.classList.contains(index === 0 ? "bad" : "good")).toBe(true);
-      expect(status.querySelector(".choice-explanation").textContent).toBe(payload.explanation[0]);
+      choose(card, pick);
     });
 
     expect(progress.querySelector(".progress-count").textContent).toBe("Completati: 20 su 20");
-    expect(progress.querySelector(".progress-score").textContent).toBe("Punteggio: 19 su 20");
     expect(progress.querySelector(".progress-fill").style.width).toBe("100%");
 
-    const summary = view().querySelector(".worksheet-summary");
-    expect(summary.hidden).toBe(false);
-    expect(summary.querySelector(".worksheet-score").textContent).toBe("Risultato finale: 19 su 20");
+    const summary = view().querySelector(".popup-gap-summary");
+    summary.querySelector(".popup-gap-check").click();
+
+    expect(summary.querySelector(".popup-gap-summary-status").textContent)
+      .toBe("Punteggio: 19 su 20");
+    expect(cards[0].classList.contains("is-incorrect")).toBe(true);
+    expect(cards[0].querySelector(".choice-explanation").textContent)
+      .toBe(BATCH[0].answer.payload.explanation[0]);
+    expect(cards[1].classList.contains("is-correct")).toBe(true);
   });
 });
 
@@ -136,9 +149,11 @@ describe("site-wide aesthetic theme and subject accents", () => {
     });
   });
 
-  test("stylesheet defines warm cream ground, deep ink blue, and distinct accents per subject", () => {
+  test("stylesheet defines warm cream ground, deep ink blue, hover tooltips, dropdown gap, and subject accents", () => {
     expect(SHEET).toMatch(/--surface-alt:\s*#fbf7ef/);
     expect(SHEET).toMatch(/--ink:\s*#172542/);
+    expect(SHEET).toMatch(/\.gap-button::after/);
+    expect(SHEET).toMatch(/\.word-button\[data-meaning\]:hover::after/);
     expect(SHEET).toMatch(/\[data-macro="matematica"\]/);
     expect(SHEET).toMatch(/\[data-macro="fisica"\]/);
     expect(SHEET).toMatch(/\[data-macro="english"\]/);
