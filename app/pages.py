@@ -171,6 +171,10 @@ PAGES: tuple[Page, ...] = (
          "english.grammar.comparatives_superlatives", "easy",
          "page.english.comparatives_superlatives", 40, count=20,
          intro_key="intro.english.comparatives_superlatives"),
+    Page("english-so-such-too-enough", "english", "grammatica", MULTIPLE_CHOICE,
+         "english.grammar.so_such_too_enough", "easy",
+         "page.english.so_such_too_enough", 50, count=20,
+         intro_key="intro.english.so_such_too_enough"),
     # --- Tedesco / Einheit 1 «Du und ich» ------------------------------------
     # The operator's section for Emma (prima media), built on the book's index: four
     # topics, five pages. 1B is the one topic with two pages because the book gives it two

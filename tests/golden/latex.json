@@ -36,6 +36,11 @@
     "\\text{Defining clause, senza virgole: la relativa identifica il referente. Per le persone soggetto si usa 'who' ('that' è ammesso solo qui, mai tra virgole).}",
     "\\textbf{who}, \\text{defining}"
   ],
+  "english.grammar.so_such_too_enough|easy": [
+    "\\text{Aggettivo 'boring' senza sostantivo + frase consecutiva introdotta da 'that'.}",
+    "\\text{Struttura consecutiva con aggettivo o avverbio da solo: so + aggettivo/avverbio + that.}",
+    "\\text{so}"
+  ],
   "german.unit1a.laender|easy": [
     "\\text{Il soggetto è ich: il verbo prende la desinenza -e.}",
     "\\text{heißen: ich heiße, du heißt, er/sie/es heißt, wir heißen, ihr heißt, sie heißen.}",

@@ -13,6 +13,7 @@ from app.generators.english.present_perfect_simple_continuous import (
     TOPIC as PRESENT_PERFECT_SIMPLE_CONTINUOUS,
 )
 from app.generators.english.relative_classification import TOPIC as RELATIVE_CLASSIFICATION
+from app.generators.english.so_such_too_enough import TOPIC as SO_SUCH_TOO_ENOUGH
 from app.generators.german.unit1a import TOPIC as GERMAN_UNIT1A
 from app.generators.german.unit1b_articles import TOPIC as GERMAN_UNIT1B_ARTIKEL
 from app.generators.german.unit1b_possessives import TOPIC as GERMAN_UNIT1B_POSSESSIVI
@@ -49,6 +50,7 @@ TOPICS: dict[str, Topic] = {
     # one relative-clause page only: the two pages that asked the pronoun without the
     # kind were folded into this one (task-281711)
     RELATIVE_CLASSIFICATION.id: RELATIVE_CLASSIFICATION,
+    SO_SUCH_TOO_ENOUGH.id: SO_SUCH_TOO_ENOUGH,
     # german — Einheit 1, one topic per page (1B holds two pages: articles and possessives)
     GERMAN_UNIT1A.id: GERMAN_UNIT1A,
     GERMAN_UNIT1B_ARTIKEL.id: GERMAN_UNIT1B_ARTIKEL,

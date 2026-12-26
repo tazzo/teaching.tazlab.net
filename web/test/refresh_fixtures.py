@@ -88,6 +88,11 @@ def main() -> None:
                "&difficulty=easy&seed=1&count=20&figure=full",
         "body": None,
     }
+    items["so_such_too_enough"] = {
+        "url": "/api/generate?topic=english.grammar.so_such_too_enough"
+               "&difficulty=easy&seed=1&count=20&figure=full",
+        "body": None,
+    }
     # the German page: the whole batch at the seed and the count the page itself asks for,
     # so the suite renders real cards of that page — completions and multiple choices in
     # one pool — and not a hand-written imitation of one

@@ -20,6 +20,25 @@ function cardHeader(item, index) {
   return { header, statement };
 }
 
+function emitProgress(node) {
+  node.dispatchEvent(new CustomEvent("teaching:progress", { bubbles: true }));
+}
+
+function renderStatementContent(template, params) {
+  const rendered = renderText(template, params);
+  if (!rendered.includes("______")) return rendered;
+  const fragment = document.createDocumentFragment();
+  rendered.split(/(______)/g).forEach((part) => {
+    if (!part) return;
+    if (part === "______") {
+      fragment.append(el("span", "inline-blank", "______"));
+    } else {
+      fragment.append(document.createTextNode(part));
+    }
+  });
+  return fragment;
+}
+
 function stepsBlock(item, t) {
   const steps = el("details", "steps");
   steps.append(el("summary", null, t("ui.steps")));
@@ -206,8 +225,9 @@ export function renderMultipleChoicePage(item, index, context) {
   const { strings } = context;
   const t = translate(strings);
   const card = el("article", "card multiple-choice-card");
+  card.dataset.checked = "false";
   const { header, statement } = cardHeader(item, index);
-  statement.append(renderText(t(item.statement.key, item.statement.key), item.statement.params));
+  statement.append(renderStatementContent(t(item.statement.key, item.statement.key), item.statement.params));
   header.append(statement);
   card.append(header);
 
@@ -322,6 +342,7 @@ export function renderMultipleChoicePage(item, index, context) {
       status.append(explP);
     }
     revealSteps();
+    emitProgress(card);
   });
 
   revealBtn.addEventListener("click", () => {
@@ -342,6 +363,7 @@ export function renderMultipleChoicePage(item, index, context) {
       .replace("{answer}", correctAnswer)));
     if (explanation) status.append(el("p", "choice-explanation", explanation));
     revealSteps();
+    emitProgress(card);
   });
 
   retryBtn.addEventListener("click", () => {
@@ -358,6 +380,7 @@ export function renderMultipleChoicePage(item, index, context) {
     hideSteps();
     status.replaceChildren();
     status.className = "choice-status";
+    emitProgress(card);
   });
 
   return card;
@@ -405,8 +428,9 @@ export function renderClassificationChoicePage(item, index, context) {
   const { strings } = context;
   const t = translate(strings);
   const card = el("article", "card multiple-choice-card classification-card");
+  card.dataset.checked = "false";
   const { header, statement } = cardHeader(item, index);
-  statement.append(renderText(t(item.statement.key, item.statement.key), item.statement.params));
+  statement.append(renderStatementContent(t(item.statement.key, item.statement.key), item.statement.params));
   header.append(statement);
   card.append(header);
 
@@ -566,6 +590,7 @@ export function renderClassificationChoicePage(item, index, context) {
       }
     }
     if (explanation) status.append(el("p", "choice-explanation", explanation));
+    emitProgress(card);
   });
 
   retryBtn.addEventListener("click", () => {
@@ -587,6 +612,7 @@ export function renderClassificationChoicePage(item, index, context) {
     status.replaceChildren();
     status.className = "choice-status";
     syncLock();                       // a second attempt starts locked again
+    emitProgress(card);
   });
 
   syncLock();                         // the page opens locked, not after a first mistake
@@ -646,8 +672,9 @@ export function renderCompletionChoicePage(item, index, context) {
   if (format === "choice") return renderMultipleChoicePage(item, index, context);
 
   const card = el("article", "card completion-card");
+  card.dataset.checked = "false";
   const { header, statement } = cardHeader(item, index);
-  statement.append(renderText(t(item.statement.key, item.statement.key), item.statement.params));
+  statement.append(renderStatementContent(t(item.statement.key, item.statement.key), item.statement.params));
   header.append(statement);
   card.append(header);
 
@@ -706,6 +733,7 @@ export function renderCompletionChoicePage(item, index, context) {
   };
 
   const finish = (right) => {
+    card.dataset.checked = "true";
     input.disabled = true;
     checkBtn.hidden = true;
     retryBtn.hidden = false;
@@ -721,6 +749,7 @@ export function renderCompletionChoicePage(item, index, context) {
     }
     if (explanation) status.append(el("p", "choice-explanation", explanation));
     revealSteps();
+    emitProgress(card);
   };
 
   form.addEventListener("submit", (event) => {
@@ -739,6 +768,7 @@ export function renderCompletionChoicePage(item, index, context) {
   });
 
   retryBtn.addEventListener("click", () => {
+    card.dataset.checked = "false";
     input.disabled = false;
     input.value = "";
     checkBtn.hidden = false;
@@ -748,6 +778,7 @@ export function renderCompletionChoicePage(item, index, context) {
     status.replaceChildren();
     status.className = "choice-status";
     input.focus();
+    emitProgress(card);
   });
 
   return card;
@@ -882,6 +913,7 @@ export function renderPopupGapPage(item, index, context) {
             gap.classList.add("filled");
             card.dataset.answered = "true";
             closeWordPopup();
+            emitProgress(card);
             gap.focus?.();
           });
           list.append(opt);
@@ -941,6 +973,7 @@ export function renderPopupGapPage(item, index, context) {
     }
     if (explanation) feedback.append(el("p", "choice-explanation", explanation));
     card.append(feedback);
+    emitProgress(card);
     return { isCorrect };
   };
 

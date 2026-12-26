@@ -3867,6 +3867,777 @@
       "options": {}
     }
   },
+  "so_such_too_enough": {
+    "url": "/api/generate?topic=english.grammar.so_such_too_enough&difficulty=easy&seed=1&count=20&figure=full",
+    "body": {
+      "topic": "english.grammar.so_such_too_enough",
+      "difficulty": "easy",
+      "seed": 1,
+      "items": [
+        {
+          "index": 0,
+          "statement": {
+            "key": "The film was ______ boring that we left early.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Aggettivo 'boring' senza sostantivo + frase consecutiva introdotta da 'that'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Struttura consecutiva con aggettivo o avverbio da solo: so + aggettivo/avverbio + that.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{so}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "such",
+                "too",
+                "enough"
+              ],
+              "correct": [
+                "so"
+              ],
+              "explanation": [
+                "Davanti a un aggettivo solo ('boring') seguito dalla conseguenza con 'that', si usa 'so'. 'Such' richiede un sostantivo dopo l'aggettivo."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 1,
+          "statement": {
+            "key": "She is ______ a kind teacher.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sintagma nominale singolare numerabile: 'a kind teacher'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con sostantivo singolare numerabile: such + a/an (+ aggettivo) + sostantivo.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{such}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "such",
+                "too",
+                "enough"
+              ],
+              "correct": [
+                "such"
+              ],
+              "explanation": [
+                "C'è un sintagma nominale singolare con articolo indeterminativo ('a kind teacher'): con articolo + aggettivo + sostantivo si usa 'such', mai 'so'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 2,
+          "statement": {
+            "key": "They are ______ nice neighbours.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sostantivo plurale ('nice neighbours') senza articolo.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con sostantivo plurale o non numerabile: such (+ aggettivo) + sostantivo.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{such}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too",
+                "so",
+                "such",
+                "enough"
+              ],
+              "correct": [
+                "such"
+              ],
+              "explanation": [
+                "Davanti a un sostantivo plurale preceduto da aggettivo ('nice neighbours') si usa 'such' senza articolo indeterminativo."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 3,
+          "statement": {
+            "key": "He speaks ______ fast that I can't follow him.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Avverbio 'fast' da solo + conseguenza con 'that'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Si usa so + aggettivo o avverbio + that per esprimere una conseguenza.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{so}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "such",
+                "too",
+                "enough",
+                "so"
+              ],
+              "correct": [
+                "so"
+              ],
+              "explanation": [
+                "Davanti all'avverbio 'fast' seguito dalla conseguenza con 'that' si usa 'so'. 'Too' non regge una proposizione consecutiva introdotta da 'that'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 4,
+          "statement": {
+            "key": "It was ______ a hot day that we went to the lake.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Articolo 'a' + aggettivo + sostantivo ('a hot day') + 'that'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Struttura consecutiva con sostantivo singolare: such + a/an + aggettivo + sostantivo + that.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{such}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "such",
+                "so",
+                "too",
+                "enough"
+              ],
+              "correct": [
+                "such"
+              ],
+              "explanation": [
+                "'a hot day' è un sintagma nominale singolare con articolo 'a' seguito da 'that': si usa 'such' (such a hot day that...)."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 5,
+          "statement": {
+            "key": "This bag is ______ heavy for me.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Aggettivo 'heavy' + limite personale ('for me'): indica eccesso.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{too + aggettivo indica un eccesso che impedisce o rende difficile qualcosa.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{too}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "too",
+                "such",
+                "enough"
+              ],
+              "correct": [
+                "too"
+              ],
+              "explanation": [
+                "Prima dell'aggettivo 'heavy' con senso di eccesso rispetto a chi parla ('for me' = più del necessario/sopportabile) si usa 'too'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 6,
+          "statement": {
+            "key": "There are ______ cars in this street.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sostantivo plurale numerabile ('cars').}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con sostantivi plurali numerabili (countable) si usa too many.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{too many}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too much",
+                "too",
+                "too many",
+                "enough"
+              ],
+              "correct": [
+                "too many"
+              ],
+              "explanation": [
+                "'cars' è un sostantivo plurale numerabile (countable): per indicare una quantità eccessiva di cose numerabili si usa 'too many', non 'too much'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 7,
+          "statement": {
+            "key": "You drink ______ coffee in the evening.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sostantivo non numerabile ('coffee') in contesto di eccesso.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con sostantivi non numerabili (uncountable) si usa too much.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{too much}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too many",
+                "so",
+                "enough",
+                "too much"
+              ],
+              "correct": [
+                "too much"
+              ],
+              "explanation": [
+                "'coffee' è un sostantivo non numerabile (uncountable): per indicare una quantità eccessiva si usa 'too much', non 'too many'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 8,
+          "statement": {
+            "key": "Is the water warm ______ for a swim?",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Posizione dopo l'aggettivo ('warm ...').}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{'enough' segue sempre aggettivi e avverbi: aggettivo/avverbio + enough.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{enough}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "enough",
+                "too",
+                "so",
+                "such"
+              ],
+              "correct": [
+                "enough"
+              ],
+              "explanation": [
+                "Lo spazio viene subito dopo l'aggettivo ('warm'): solo 'enough' segue l'aggettivo per chiedere se la qualità è sufficiente."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 9,
+          "statement": {
+            "key": "We haven't got ______ chairs for everyone.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Frase negativa + sostantivo 'chairs' + 'for everyone' (quantità necessaria).}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{'enough' precede sempre il sostantivo: enough + sostantivo.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{enough}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too much",
+                "enough",
+                "too many",
+                "so"
+              ],
+              "correct": [
+                "enough"
+              ],
+              "explanation": [
+                "In frase negativa davanti al sostantivo 'chairs' indica quantità sufficiente ('abbastanza sedie per tutti'): si usa 'enough' prima del sostantivo."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 10,
+          "statement": {
+            "key": "The soup was ______ salty.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Solo aggettivo predicativo ('salty'), nessun sostantivo dopo.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{so + aggettivo rafforza l'aggettivo ('così...'); such richiede un nome.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{so}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "such",
+                "too",
+                "so",
+                "enough"
+              ],
+              "correct": [
+                "so"
+              ],
+              "explanation": [
+                "Davanti a un singolo aggettivo ('salty') per rafforzarlo senza esprimere un rifiuto o eccesso con 'for/to' si usa 'so' ('così salata'). 'Such' richiede un sostantivo."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 11,
+          "statement": {
+            "key": "It is ______ an interesting book.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sintagma nominale con articolo 'an' ('an interesting book').}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con articolo indeterminativo + nome: such + a/an (+ aggettivo) + sostantivo.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{such}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "too",
+                "enough",
+                "such"
+              ],
+              "correct": [
+                "such"
+              ],
+              "explanation": [
+                "Davanti al gruppo 'an interesting book' (articolo + aggettivo + sostantivo) si usa sempre 'such', mai 'so'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 12,
+          "statement": {
+            "key": "We had ______ good weather in June.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sostantivo non numerabile ('good weather') senza articolo.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con sostantivi non numerabili si usa such senza articolo: such + aggettivo + nome.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{such}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "such",
+                "so",
+                "too much",
+                "enough"
+              ],
+              "correct": [
+                "such"
+              ],
+              "explanation": [
+                "'weather' è un sostantivo non numerabile senza articolo: con aggettivo + sostantivo non numerabile si usa 'such', non 'so'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 13,
+          "statement": {
+            "key": "She was ______ tired that she fell asleep on the sofa.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Aggettivo solo ('tired') + proposizione consecutiva con 'that'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{so + aggettivo + that collega una qualità intensa alla sua conseguenza.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{so}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "such",
+                "so",
+                "too",
+                "enough"
+              ],
+              "correct": [
+                "so"
+              ],
+              "explanation": [
+                "Dopo l'intensificatore c'è solo l'aggettivo 'tired' e poi la conseguenza 'that...': la forma corretta è 'so'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 14,
+          "statement": {
+            "key": "He is ______ a good player that every team wants him.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Articolo 'a' + aggettivo + sostantivo ('a good player') + 'that'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{Con nome singolare davanti a 'that': such + a/an + aggettivo + nome + that.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{such}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "too",
+                "such",
+                "enough"
+              ],
+              "correct": [
+                "such"
+              ],
+              "explanation": [
+                "'a good player' contiene l'articolo 'a' e il sostantivo 'player' prima di 'that': serve 'such' (such a good player that...)."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 15,
+          "statement": {
+            "key": "These shoes are ______ small for you.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Aggettivo 'small' + destinatario 'for you' (senso di eccesso).}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{too + aggettivo (+ for + persona) esprime qualcosa di eccessivo o inadatto.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{too}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "such",
+                "enough",
+                "too"
+              ],
+              "correct": [
+                "too"
+              ],
+              "explanation": [
+                "Davanti all'aggettivo 'small' per dire che superano il limite utile per te ('for you') si usa 'too' ('troppo piccole')."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 16,
+          "statement": {
+            "key": "There were ______ students in the classroom.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sostantivo plurale numerabile ('students').}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{too many si usa con i sostantivi plurali numerabili (countable).}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{too many}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too many",
+                "too much",
+                "too",
+                "so"
+              ],
+              "correct": [
+                "too many"
+              ],
+              "explanation": [
+                "'students' è un sostantivo plurale numerabile: per esprimere un numero eccessivo di persone o oggetti numerabili serve 'too many', non 'too much'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 17,
+          "statement": {
+            "key": "There's ______ noise in here.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Verbo singolare 'There is' + nome non numerabile ('noise').}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{too much si usa con i sostantivi non numerabili (uncountable).}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{too much}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too many",
+                "too much",
+                "such",
+                "enough"
+              ],
+              "correct": [
+                "too much"
+              ],
+              "explanation": [
+                "'noise' (rumore) è un sostantivo non numerabile singolare ('There is'): l'eccesso di quantità si esprime con 'too much'."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 18,
+          "statement": {
+            "key": "He isn't old ______ to drive.",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Posizione dopo l'aggettivo 'old' + infinito 'to drive'.}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{aggettivo + enough (+ to + verbo) indica il grado necessario per fare qualcosa.}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{enough}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "so",
+                "too",
+                "enough",
+                "such"
+              ],
+              "correct": [
+                "enough"
+              ],
+              "explanation": [
+                "Lo spazio segue l'aggettivo 'old' e precede l'infinito con 'to' ('to drive'): 'enough' si mette sempre dopo l'aggettivo."
+              ]
+            }
+          },
+          "figure": null
+        },
+        {
+          "index": 19,
+          "statement": {
+            "key": "Have we got ______ time to finish?",
+            "params": {}
+          },
+          "steps": [
+            {
+              "label_key": "step.grammar_analysis",
+              "latex": "\\text{Sostantivo 'time' + infinito 'to finish' (quantità necessaria).}",
+              "note_key": null
+            },
+            {
+              "label_key": "step.rule_application",
+              "latex": "\\text{'enough' precede il sostantivo: enough + sostantivo (+ to + verbo).}",
+              "note_key": null
+            }
+          ],
+          "answer": {
+            "latex": "\\text{enough}",
+            "kind": "multiple_choice",
+            "payload": {
+              "options": [
+                "too many",
+                "too much",
+                "so",
+                "enough"
+              ],
+              "correct": [
+                "enough"
+              ],
+              "explanation": [
+                "In domanda davanti al sostantivo non numerabile 'time' + 'to finish' si chiede se c'è il tempo necessario: 'enough' precede il sostantivo."
+              ]
+            }
+          },
+          "figure": null
+        }
+      ],
+      "options": {}
+    }
+  },
   "german_completion": {
     "url": "/api/generate?topic=german.unit1a.laender&difficulty=easy&seed=1&count=18&figure=full",
     "body": {

@@ -7,6 +7,7 @@ import {
   renderSchedeList,
   el,
 } from "./pages.js";
+import { createSubjectBadge } from "./subjects.js";
 
 const state = { strings: {}, nav: null };
 let strings = {};
@@ -70,10 +71,14 @@ function crumb(pairs) {
 
 function linkList(entries, className = "link-list") {
   const list = el("ul", className);
-  entries.forEach(([label, target, hint]) => {
+  entries.forEach(([label, target, hint, macroIcon]) => {
     const item = el("li");
     const link = el("a");
     link.href = target;
+    if (macroIcon) {
+      link.dataset.macro = macroIcon;
+      link.append(createSubjectBadge(macroIcon));
+    }
     // label and hint share one block, so the row's chevron stays on the trailing edge even
     // when the hint wraps to a line of its own on a phone
     const text = el("span", "link-text");
@@ -87,22 +92,30 @@ function linkList(entries, className = "link-list") {
 }
 
 function renderHome() {
-  const view = el("section", "page");
+  const view = el("section", "page home-page");
   view.append(el("h2", null, t("ui.home_intro")));
   view.append(linkList((state.nav?.macros ?? []).map((macro) => [
     t(`macro.${macro}`, macro), href(macro),
     (state.nav?.subs?.[macro] ?? []).map((sub) => t(`sub.${sub}`, sub)).join(" · "),
+    macro,
   ])));
   return view;
 }
 
+function renderMacroHeading(titleText, macro) {
+  const row = el("div", "page-heading-row");
+  row.append(createSubjectBadge(macro), el("h2", null, titleText));
+  return row;
+}
+
 function renderMacro(macro) {
   const view = el("section", "page");
+  view.dataset.macro = macro;
   view.append(crumb([[t("nav.home"), href()], [t(`macro.${macro}`, macro), null]]));
-  view.append(el("h2", null, t("ui.macro_intro")));
+  view.append(renderMacroHeading(t("ui.macro_intro"), macro));
   view.append(linkList((state.nav?.subs?.[macro] ?? []).map((sub) => {
     const count = pagesOf(macro, sub).length;
-    return [t(`sub.${sub}`, sub), href(macro, sub), `${count} pagine`];
+    return [t(`sub.${sub}`, sub), href(macro, sub), `${count} pagine`, macro];
   })));
   // The pages themselves, under the topics: a section's index is the place where a
   // student sees what there is to do, and a topic that says only "2 pagine" makes her
@@ -113,7 +126,7 @@ function renderMacro(macro) {
   if (pages.length) {
     view.append(el("h3", "pages-heading", t("ui.pages_intro", "Le pagine di questa sezione")));
     view.append(linkList(pages.map((page) => [
-      t(page.label_key, page.id), href(macro, page.sub, page.id), t(`sub.${page.sub}`, page.sub),
+      t(page.label_key, page.id), href(macro, page.sub, page.id), t(`sub.${page.sub}`, page.sub), macro,
     ]), "page-list"));
   }
   return view;
@@ -121,12 +134,13 @@ function renderMacro(macro) {
 
 function renderSub(macro, sub) {
   const view = el("section", "page");
+  view.dataset.macro = macro;
   view.append(crumb([
     [t("nav.home"), href()], [t(`macro.${macro}`, macro), href(macro)], [t(`sub.${sub}`, sub), null],
   ]));
-  view.append(el("h2", null, t("ui.sub_intro")));
+  view.append(renderMacroHeading(t("ui.sub_intro"), macro));
   view.append(linkList(pagesOf(macro, sub).map((page) => [
-    t(page.label_key, page.id), href(macro, sub, page.id), t(`kind.${page.kind}`, page.kind),
+    t(page.label_key, page.id), href(macro, sub, page.id), t(`kind.${page.kind}`, page.kind), macro,
   ])));
   return view;
 }
@@ -246,13 +260,89 @@ const SELF_LOADING_KINDS = new Set([
   "multiple_choice", "classification_choice", "completion_choice", "popup_gap",
 ]);
 
+function buildWorksheetTracker(results, kind) {
+  const bar = el("div", "worksheet-progress");
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Avanzamento esercizi");
+  bar.hidden = true;
+
+  const meta = el("div", "progress-meta");
+  const label = el("span", "progress-count");
+  const scoreBadge = el("span", "progress-score");
+  meta.append(label, scoreBadge);
+
+  const track = el("div", "progress-track");
+  const fill = el("div", "progress-fill");
+  track.append(fill);
+  bar.append(meta, track);
+
+  const summary = el("section", "worksheet-summary");
+  summary.setAttribute("role", "status");
+  summary.setAttribute("aria-live", "polite");
+  summary.hidden = true;
+
+  const update = () => {
+    const cards = [...results.querySelectorAll("article.card")];
+    const total = cards.length;
+    if (!total) {
+      bar.hidden = true;
+      summary.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    const isPopupGap = kind === "popup_gap";
+    const doneCount = cards.filter((c) => (
+      isPopupGap ? (c.dataset.answered === "true" || c.dataset.checked === "true")
+                 : c.dataset.checked === "true"
+    )).length;
+    const checkedCount = cards.filter((c) => c.dataset.checked === "true").length;
+    const correctCount = cards.filter((c) => (
+      c.classList.contains("is-correct")
+      || Boolean(c.querySelector(".choice-status.good"))
+    )).length;
+
+    const pct = Math.round((doneCount / total) * 100);
+    fill.style.width = `${pct}%`;
+    label.textContent = t("ui.progress_label", "Completati: {done} su {total}")
+      .replace("{done}", String(doneCount))
+      .replace("{total}", String(total));
+
+    if (checkedCount > 0 && !isPopupGap) {
+      scoreBadge.textContent = t("ui.progress_score", "Punteggio: {correct} su {total}")
+        .replace("{correct}", String(correctCount))
+        .replace("{total}", String(checkedCount));
+      scoreBadge.hidden = false;
+    } else {
+      scoreBadge.textContent = "";
+      scoreBadge.hidden = true;
+    }
+
+    if (!isPopupGap && checkedCount === total) {
+      summary.hidden = false;
+      summary.replaceChildren();
+      summary.className = `worksheet-summary${correctCount === total ? " good" : correctCount >= Math.ceil(total * 0.6) ? " ok" : " warn"}`;
+      summary.append(
+        el("strong", "worksheet-score", t("ui.progress_final", "Risultato finale: {correct} su {total}")
+          .replace("{correct}", String(correctCount))
+          .replace("{total}", String(total))),
+      );
+    } else {
+      summary.hidden = true;
+    }
+  };
+
+  results.addEventListener("teaching:progress", update);
+  return { bar, summary, update };
+}
+
 function renderPage(macro, sub, page) {
   const view = el("section", "page");
+  view.dataset.macro = macro;
   view.append(crumb([
     [t("nav.home"), href()], [t(`macro.${macro}`, macro), href(macro)],
     [t(`sub.${sub}`, sub), href(macro, sub)], [t(page.label_key, page.id), null],
   ]));
-  view.append(el("h2", null, t(page.label_key, page.id)));
+  view.append(renderMacroHeading(t(page.label_key, page.id), macro));
   view.append(el("p", "kind-tag", t(`kind.${page.kind}`, page.kind)));
   // The page's own short explanation in Italian, above the exercises: three to six lines
   // with the examples in German. It is the server's words (an i18n key on the page), so a
@@ -297,6 +387,7 @@ function renderPage(macro, sub, page) {
   // needing random seed, count picker or clicking "Genera". The kind that asks the student
   // to name the sentence type first loads the same way: the lock is on each card.
   if (SELF_LOADING_KINDS.has(page.kind)) {
+    const tracker = buildWorksheetTracker(results, page.kind);
     const loadExercises = async () => {
       status.textContent = t("ui.loading", "Caricamento...");
       status.classList.remove("bad");
@@ -313,11 +404,14 @@ function renderPage(macro, sub, page) {
             page.kind, item, index, { strings, page }));
           cards.forEach((card) => results.append(card));
           results.append(renderPopupGapSummary(cards, { strings }));
+          tracker.update();
           return;
         }
         items.forEach((item, index) => {
           results.append(renderItemForKind(page.kind, item, index, { strings, page }));
         });
+        results.append(tracker.summary);
+        tracker.update();
       } catch (error) {
         console.error("fetch failed", error);
         status.textContent = `${t("ui.error")}: ${error?.message ?? error}`;
@@ -325,7 +419,7 @@ function renderPage(macro, sub, page) {
       }
     };
     loadExercises();
-    view.append(status, results);
+    view.append(status, tracker.bar, results);
     return view;
   }
 
@@ -410,6 +504,7 @@ function renderTopnav(currentMacro) {
     ...(state.nav?.macros ?? []).map((macro) => {
       const a = el("a", null, t(`macro.${macro}`, macro));
       a.href = href(macro);
+      a.dataset.macro = macro;
       if (macro === currentMacro) a.classList.add("active");
       return a;
     })
@@ -418,6 +513,7 @@ function renderTopnav(currentMacro) {
 
 function render() {
   const route = parseRoute();
+  document.body.dataset.macro = route.macro || "home";
   renderTopnav(route.macro);
   const host = document.getElementById("view");
   let content;
