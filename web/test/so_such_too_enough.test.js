@@ -152,11 +152,31 @@ describe("site-wide aesthetic theme and subject accents", () => {
   test("stylesheet defines warm cream ground, deep ink blue, hover tooltips, dropdown gap, and subject accents", () => {
     expect(SHEET).toMatch(/--surface-alt:\s*#fbf7ef/);
     expect(SHEET).toMatch(/--ink:\s*#172542/);
+    expect(SHEET).toMatch(/overflow-x:\s*clip/);
+    expect(SHEET).toMatch(/touch-action:\s*manipulation/);
     expect(SHEET).toMatch(/\.gap-button::after/);
     expect(SHEET).toMatch(/\.word-button\[data-meaning\]:hover::after/);
     expect(SHEET).toMatch(/\[data-macro="matematica"\]/);
     expect(SHEET).toMatch(/\[data-macro="fisica"\]/);
     expect(SHEET).toMatch(/\[data-macro="english"\]/);
     expect(SHEET).toMatch(/\[data-macro="tedesco"\]/);
+  });
+
+  test("word glossary pop-up clamps cleanly inside a 360px mobile viewport", async () => {
+    const prevWidth = window.innerWidth;
+    window.innerWidth = 360;
+    try {
+      const [card] = await openPage();
+      const wordBtn = card.querySelector(".word-button");
+      wordBtn.getBoundingClientRect = () => ({ left: 320, right: 356, top: 100, bottom: 124 });
+      wordBtn.click();
+      const popup = popupNow();
+      expect(popup).not.toBeNull();
+      const leftPx = parseFloat(popup.style.left);
+      expect(leftPx).toBeGreaterThanOrEqual(8);
+      expect(leftPx).toBeLessThanOrEqual(360 - 8);
+    } finally {
+      window.innerWidth = prevWidth;
+    }
   });
 });
